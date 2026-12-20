@@ -6,5 +6,7 @@
   "assets": {
     "directory": "./dist"
     // html_handling 預設為 auto-trailing-slash：dist/resume.html 會以 /resume 提供
-  }
+  },
+  // PR 分支由 Cloudflare Workers Builds 執行 wrangler preview，需要這個區塊（可為空）
+  "previews": {}
 }
