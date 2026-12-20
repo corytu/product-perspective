@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
+import SuccessCards from '../components/SuccessCards.astro';
 import { getStrings } from '../i18n';
 
 const t = getStrings(Astro.currentLocale);
@@ -9,5 +10,6 @@ const t = getStrings(Astro.currentLocale);
 <Base title={t.meta.title} description={t.meta.description}>
   <main>
     <Hero t={t.hero} />
+    <SuccessCards t={t.success} />
   </main>
 </Base>

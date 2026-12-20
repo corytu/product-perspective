@@ -1,0 +1,265 @@
+---
+import type { Strings } from '../i18n';
+
+interface Props {
+  t: Strings['success'];
+}
+
+const { t } = Astro.props;
+---
+
+<section class="success" aria-labelledby="success-title">
+  <div class="container">
+    <h2 id="success-title">{t.title}</h2>
+    <p class="success__intro">{t.intro}</p>
+
+    <ul class="cards" role="list">
+      {
+        t.cards.map((card) => (
+          <li class="card" data-card>
+            {/*
+              整張卡片由一個透明 button 覆蓋：點擊、Enter、空白鍵都會翻面，狀態同步到 aria-pressed。
+              按鈕名稱 = 「翻面查看實證」+ 面向名稱。
+            */}
+            <button
+              class="card__toggle"
+              type="button"
+              aria-pressed="false"
+              aria-labelledby={`${card.id}-hint ${card.id}-title`}
+              aria-controls={`${card.id}-back`}
+            />
+            <div class="card__flipper">
+              <div class="card__face card__front">
+                <h3 class="card__title" id={`${card.id}-title`}>
+                  {card.title}
+                </h3>
+                <p class="card__label">{t.ui.frontLabel}</p>
+                <p class="card__belief">{card.belief}</p>
+                {card.stat && <p class="card__stat">{card.stat}</p>}
+                <p class="card__hint" id={`${card.id}-hint`} aria-hidden="true">
+                  {t.ui.flipLabel}
+                </p>
+              </div>
+              <div class="card__face card__back" id={`${card.id}-back`}>
+                <p class="card__label">{t.ui.backLabel}</p>
+                <p class="card__evidence">{card.evidence}</p>
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<script>
+  // 卡片翻轉：點擊 / Enter / 空白鍵切換；滑鼠移入翻面、移出翻回。
+  // 只認 pointerType === 'mouse'，避免手機點擊時同時觸發 hover 與 click 而翻兩次。
+  // 減少動態效果時背面是「往下展開」，移入就展開會讓版面跳動，所以只保留點擊 / 鍵盤。
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const hoverFlips = (e: PointerEvent) => e.pointerType === 'mouse' && !reducedMotion.matches;
+
+  for (const card of document.querySelectorAll<HTMLElement>('[data-card]')) {
+    const toggle = card.querySelector<HTMLButtonElement>('.card__toggle');
+    if (!toggle) continue;
+
+    const set = (pressed: boolean) => toggle.setAttribute('aria-pressed', String(pressed));
+    const isPressed = () => toggle.getAttribute('aria-pressed') === 'true';
+
+    toggle.addEventListener('click', () => set(!isPressed()));
+    card.addEventListener('pointerenter', (e) => {
+      if (hoverFlips(e)) set(true);
+    });
+    card.addEventListener('pointerleave', (e) => {
+      if (hoverFlips(e)) set(false);
+    });
+  }
+</script>
+
+<style>
+  .success {
+    padding-block: clamp(64px, 10vw, 120px);
+  }
+
+  .success__intro {
+    max-width: 40em;
+    margin: 1rem 0 0;
+    color: var(--text-muted);
+  }
+
+  .cards {
+    list-style: none;
+    margin: clamp(32px, 5vw, 56px) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    /* 所有列同高 → 每張卡片高度一致 */
+    grid-auto-rows: 1fr;
+    gap: 20px;
+  }
+
+  @media (min-width: 640px) {
+    .cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* 桌機：3 + 2，第二列置中 */
+  @media (min-width: 1024px) {
+    .cards {
+      grid-template-columns: repeat(6, 1fr);
+    }
+
+    .card {
+      grid-column: span 2;
+    }
+
+    .card:nth-child(4) {
+      grid-column: 2 / span 2;
+    }
+  }
+
+  .card {
+    position: relative;
+    perspective: 1400px;
+    min-height: 260px;
+  }
+
+  .card__toggle {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .card__toggle:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 4px;
+  }
+
+  /* 正反面疊在同一格：卡片高度取兩面較高者，背面文字不會被截斷 */
+  .card__flipper {
+    display: grid;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+
+  .card__face {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 26px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .card__back {
+    transform: rotateY(180deg);
+  }
+
+  .card:has(.card__toggle[aria-pressed='true']) .card__flipper {
+    transform: rotateY(180deg);
+  }
+
+  .card__title {
+    font-size: 1.375rem;
+    font-weight: 700;
+  }
+
+  .card__label {
+    margin: 1.1rem 0 0.2rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--accent-2);
+  }
+
+  .card__back .card__label {
+    margin-top: 0;
+  }
+
+  .card__belief {
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  .card__stat {
+    margin: 1.25rem 0 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--accent);
+  }
+
+  .card__hint {
+    margin: auto 0 0;
+    padding-top: 1.25rem;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+  }
+
+  .card__hint::after {
+    content: ' →';
+  }
+
+  .card__evidence {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  /*
+   * 減少動態效果：不做 3D 翻轉，背面改成在正面下方直接展開。
+   * 展開的卡片只撐高它所在的那一列，所以這裡取消「所有列同高」（同一列仍等高）。
+   */
+  @media (prefers-reduced-motion: reduce) {
+    .cards {
+      grid-auto-rows: auto;
+    }
+
+    .card {
+      perspective: none;
+    }
+
+    .card__flipper {
+      display: block;
+      transform: none !important;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .card__face {
+      border: 0;
+      background: none;
+      transform: none;
+      backface-visibility: visible;
+      -webkit-backface-visibility: visible;
+    }
+
+    .card__back {
+      display: none;
+      padding-top: 0;
+    }
+
+    .card:has(.card__toggle[aria-pressed='true']) .card__back {
+      display: flex;
+    }
+
+    .card__hint::after {
+      content: ' ↓';
+    }
+  }
+</style>
