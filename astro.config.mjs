@@ -4,10 +4,10 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  // TODO: 換成正式網域。目前用 Cloudflare Pages 的預設網址；canonical、og:image 與 sitemap 都依此產生絕對網址。
-  site: 'https://product-perspective.pages.dev',
+  // TODO: 換成正式網域。目前用 Cloudflare Workers 的預設網址（workers.dev）；canonical、og:image 與 sitemap 都依此產生絕對網址。
+  site: 'https://product-perspective.yuzhentu.workers.dev',
   output: 'static',
-  // 輸出 resume.html 而不是 resume/index.html，讓 Cloudflare Pages 上的網址就是 /resume（不加結尾斜線）
+  // 輸出 resume.html 而不是 resume/index.html，讓 Cloudflare Workers 上的網址就是 /resume（不加結尾斜線）
   trailingSlash: 'never',
   build: {
     format: 'file',

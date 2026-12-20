@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "product-perspective",
+  "compatibility_date": "2026-12-20",
+  // 純靜態網站：只上傳 astro build 的輸出，不需要 Worker 程式（main）或 @astrojs/cloudflare adapter
+  "assets": {
+    "directory": "./dist"
+    // html_handling 預設為 auto-trailing-slash：dist/resume.html 會以 /resume 提供
+  }
+}
