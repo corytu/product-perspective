@@ -7,13 +7,20 @@ interface Link {
 interface Props {
   t: {
     links: Record<string, Link>;
-    /** 「{year}」會換成建置時的年份 */
+    /** 「{year}」會換成年份：建置年份等於首次發表年時是「2026」，之後是「2026–建置年份」 */
     copyright: string;
   };
 }
 
+// 網站首次發表的年份（版權聲明的起始年，固定不變）
+const FIRST_PUBLISHED_YEAR = 2026;
+
 const { t } = Astro.props;
-const copyright = t.copyright.replace('{year}', String(new Date().getFullYear()));
+const buildYear = new Date().getFullYear();
+// 年份區間用 en dash（–）
+const years =
+  buildYear > FIRST_PUBLISHED_YEAR ? `${FIRST_PUBLISHED_YEAR}–${buildYear}` : String(FIRST_PUBLISHED_YEAR);
+const copyright = t.copyright.replace('{year}', years);
 const isExternal = (href: string) => /^https?:\/\//.test(href);
 ---
 
