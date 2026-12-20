@@ -90,10 +90,15 @@ const { t } = Astro.props;
     padding-block: clamp(64px, 10vw, 120px);
   }
 
+  /*
+   * 46em ≈ 782px：引言在電腦螢幕上排成一行，文字稍微變長也還有空間。
+   * 必須換行時（平板、手機）用 text-wrap: pretty 避免最後一行只剩一個字。
+   */
   .success__intro {
-    max-width: 40em;
+    max-width: 46em;
     margin: 1rem 0 0;
     color: var(--text-muted);
+    text-wrap: pretty;
   }
 
   .cards {
