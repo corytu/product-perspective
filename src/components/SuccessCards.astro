@@ -19,7 +19,7 @@ const { t } = Astro.props;
           <li class="card" data-card>
             {/*
               整張卡片由一個透明 button 覆蓋：點擊、Enter、空白鍵都會翻面，狀態同步到 aria-pressed。
-              按鈕名稱 = 「翻面查看實證」+ 面向名稱。
+              按鈕名稱 = 「翻面查看細節」+ 面向名稱。
             */}
             <button
               class="card__toggle"
@@ -33,24 +33,22 @@ const { t } = Astro.props;
                 <h3 class="card__title" id={`${card.id}-title`}>
                   {card.title}
                 </h3>
-                <p class="card__label">{t.ui.frontLabel}</p>
                 <p class="card__belief">{card.belief}</p>
-                {card.stat && <p class="card__stat">{card.stat}</p>}
+                {card.highlight && <p class="card__highlight">{card.highlight}</p>}
                 <p class="card__hint" id={`${card.id}-hint`} aria-hidden="true">
                   {t.ui.flipLabel}
                 </p>
               </div>
               <div class="card__face card__back" id={`${card.id}-back`}>
-                <p class="card__label">{t.ui.backLabel}</p>
-                {/* evidence 可以是字串（段落）或字串陣列（條列）；兩者都支援用 \n 換行 */}
-                {Array.isArray(card.evidence) ? (
-                  <ul class="card__evidence card__evidence--list">
-                    {card.evidence.map((item: string) => (
+                {/* detail 可以是字串（段落）或字串陣列（條列）；兩者都支援用 \n 換行 */}
+                {Array.isArray(card.detail) ? (
+                  <ul class="card__detail card__detail--list">
+                    {card.detail.map((item: string) => (
                       <li>{item}</li>
                     ))}
                   </ul>
                 ) : (
-                  <p class="card__evidence">{card.evidence}</p>
+                  <p class="card__detail">{card.detail}</p>
                 )}
               </div>
             </div>
@@ -191,32 +189,20 @@ const { t } = Astro.props;
     font-weight: 700;
   }
 
-  .card__label {
-    margin: 1.1rem 0 0.2rem;
-    font-size: 0.8125rem;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    color: var(--accent-2);
-  }
-
-  .card__back .card__label {
-    margin-top: 0;
-  }
-
   /* 文案裡的 \n 顯示成換行（連續空白仍會合併） */
   .card__belief,
-  .card__evidence,
-  .card__evidence li {
+  .card__detail,
+  .card__detail li {
     white-space: pre-line;
   }
 
   .card__belief {
-    margin: 0;
+    margin: 1.1rem 0 0;
     font-size: 1.0625rem;
     line-height: 1.65;
   }
 
-  .card__stat {
+  .card__highlight {
     margin: 1.25rem 0 0;
     font-size: 1.5rem;
     font-weight: 700;
@@ -236,20 +222,20 @@ const { t } = Astro.props;
   }
 
   /* 卡片本身在外層 <ul> 裡，瀏覽器預設會把這層當成巢狀清單顯示空心圓，這裡指定實心圓點 */
-  .card__evidence--list {
+  .card__detail--list {
     list-style: disc;
     padding-left: 1.2em;
   }
 
-  .card__evidence--list li + li {
+  .card__detail--list li + li {
     margin-top: 0.4em;
   }
 
-  .card__evidence--list li::marker {
+  .card__detail--list li::marker {
     color: var(--accent-2);
   }
 
-  .card__evidence {
+  .card__detail {
     margin: 0;
     font-size: 1rem;
     line-height: 1.75;
