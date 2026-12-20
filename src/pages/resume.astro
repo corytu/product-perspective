@@ -27,7 +27,7 @@ const footer = {
 >
   <nav class="resume-nav" aria-label="Site">
     <div class="resume-wrap resume-nav__inner">
-      <a href="/">← Home</a>
+      <a href="/">Home</a>
       <button type="button" class="resume-print" data-print>Print / Save as PDF</button>
     </div>
   </nav>
@@ -78,7 +78,7 @@ const footer = {
     min-height: 40px;
     padding: 0.4em 1em;
     border: 1px solid var(--border);
-    border-radius: 999px;
+    border-radius: 4px;
     background: var(--surface);
     color: var(--text);
     font: inherit;
@@ -90,29 +90,17 @@ const footer = {
     border-color: var(--text-muted);
   }
 
-  /*
-   * 履歷是英文：內文先用系統西文字體，中文字（公司名稱）再退回 Noto Sans TC。
-   * 直接用 Noto Sans TC 的話，英文彎引號 ’ “ ” 會以全形顯示，左右多出一大格。
-   */
+  /* 履歷是英文：西文用 Atkinson Hyperlegible Next，中文字（公司名稱）再退回 Noto Sans TC */
   .resume {
-    font-family:
-      system-ui,
-      -apple-system,
-      'Segoe UI',
-      Roboto,
-      'Helvetica Neue',
-      Arial,
-      var(--font-sans),
-      sans-serif;
+    font-family: var(--font-latin), var(--font-sans), sans-serif;
     padding-block: clamp(40px, 7vw, 72px);
     font-size: 1rem;
     line-height: 1.65;
   }
 
   .resume__header h1 {
-    font-family: var(--font-display), serif;
     font-size: clamp(2.25rem, 1.8rem + 2vw, 3rem);
-    font-weight: 600;
+    font-weight: 700;
   }
 
   .resume__contact {
@@ -123,7 +111,6 @@ const footer = {
     margin: 2.6rem 0 0.9rem;
     padding-bottom: 0.4rem;
     border-bottom: 1px solid var(--border);
-    font-family: var(--font-display), serif;
     font-size: 1.5rem;
     font-weight: 600;
     color: var(--accent);

@@ -32,11 +32,12 @@ export default defineConfig({
     },
     {
       provider: fontProviders.google(),
-      name: 'Fraunces',
-      cssVariable: '--font-display',
-      weights: ['400 600'],
+      // 西文字型：Braille Institute 為低視力讀者設計的高辨識度字型，首頁與履歷的西文都用它
+      name: 'Atkinson Hyperlegible Next',
+      cssVariable: '--font-latin',
+      weights: ['400 700'],
       subsets: ['latin'],
-      fallbacks: ['Georgia', 'serif'],
+      fallbacks: ['system-ui', 'sans-serif'],
     },
   ],
 });

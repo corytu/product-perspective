@@ -1,0 +1,135 @@
+---
+import type { Strings } from '../i18n';
+
+interface Props {
+  t: Strings['success'];
+}
+
+const { t } = Astro.props;
+---
+
+<section class="success" aria-labelledby="success-title">
+  <div class="container">
+    <h2 id="success-title">{t.title}</h2>
+    <p class="success__intro">{t.intro}</p>
+
+    {/*
+      每一列是「主張 → 證據」：左邊是面向與我的看法，右邊是實績與細節。
+      版面參考 SaMD 的追溯矩陣（需求對應驗證證據），細節一律直接顯示。
+    */}
+    <ul class="claims" role="list">
+      {
+        t.cards.map((card) => (
+          <li class="claim">
+            <div class="claim__head">
+              <h3 class="claim__title">{card.title}</h3>
+              <p class="claim__belief">{card.belief}</p>
+            </div>
+            <div class="claim__evidence">
+              {card.highlight && <p class="claim__result">{card.highlight}</p>}
+              {/* detail 可以是字串（段落）或字串陣列（條列）；兩者都支援用 \n 換行 */}
+              {Array.isArray(card.detail) ? (
+                <ul class="claim__detail claim__detail--list">
+                  {card.detail.map((item: string) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p class="claim__detail">{card.detail}</p>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .success {
+    padding-block: clamp(64px, 10vw, 120px);
+  }
+
+  /*
+   * 46em ≈ 782px：引言在電腦螢幕上排成一行，文字稍微變長也還有空間。
+   * 必須換行時（平板、手機）用 text-wrap: pretty 避免最後一行只剩一個字。
+   */
+  .success__intro {
+    max-width: 46em;
+    margin: 1rem 0 0;
+    color: var(--text-muted);
+    text-wrap: pretty;
+  }
+
+  .claims {
+    list-style: none;
+    margin: clamp(32px, 5vw, 56px) 0 0;
+    padding: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* 分隔線只用來標出一列的起訖 */
+  .claim {
+    display: grid;
+    gap: 12px;
+    padding-block: clamp(28px, 4vw, 44px);
+    border-top: 1px solid var(--border);
+  }
+
+  @media (min-width: 900px) {
+    .claim {
+      grid-template-columns: minmax(12rem, 1fr) 2fr;
+      gap: 48px;
+    }
+  }
+
+  .claim__title {
+    font-size: 1.375rem;
+    font-weight: 700;
+  }
+
+  /* 文案裡的 \n 顯示成換行（連續空白仍會合併） */
+  .claim__belief,
+  .claim__detail,
+  .claim__detail li {
+    white-space: pre-line;
+  }
+
+  .claim__belief {
+    margin: 0.5rem 0 0;
+    color: var(--text-muted);
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+
+  .claim__result {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--accent);
+  }
+
+  /* 中文每行約 36 字，避免寬螢幕上行長過長 */
+  .claim__detail {
+    max-width: 36em;
+    margin: 0.75rem 0 0;
+    font-size: 1rem;
+    line-height: 1.8;
+    text-wrap: pretty;
+  }
+
+  /* 清單在外層 <ul> 裡，瀏覽器預設會顯示空心圓，這裡指定實心圓點 */
+  .claim__detail--list {
+    list-style: disc;
+    padding-left: 1.2em;
+  }
+
+  .claim__detail--list li + li {
+    margin-top: 0.4em;
+  }
+
+  .claim__detail--list li::marker {
+    color: var(--accent-2);
+  }
+</style>

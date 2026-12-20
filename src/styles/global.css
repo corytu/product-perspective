@@ -24,7 +24,6 @@
   --border: #d9d8d2;
   --focus: var(--navy);
 
-  --radius: 14px;
   --content-width: 1180px;
   --gutter: clamp(20px, 5vw, 56px);
 
@@ -59,7 +58,8 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-sans), sans-serif;
+  /* 西文先用 Atkinson Hyperlegible Next，中文字再退回 Noto Sans TC */
+  font-family: var(--font-latin), var(--font-sans), sans-serif;
   font-size: 1.0625rem; /* 17px */
   line-height: 1.75;
   overflow-x: hidden;
@@ -117,7 +117,7 @@ a {
   justify-content: center;
   min-height: 48px;
   padding: 0.6em 1.4em;
-  border-radius: 999px;
+  border-radius: 4px;
   border: 2px solid var(--navy);
   font-size: 1rem;
   font-weight: 500;
@@ -136,15 +136,6 @@ a {
   background: #2b3350;
 }
 
-.btn--ghost {
-  background: transparent;
-  color: var(--navy);
-}
-
-.btn--ghost:hover {
-  background: rgb(26 31 49 / 0.08);
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -153,78 +144,5 @@ a {
     animation-duration: 0.01ms !important;
     animation-delay: 0ms !important;
     scroll-behavior: auto !important;
-  }
-}
-
-/*
- * 滾動進場 / 退場：跟著捲動進度淡入淡出（CSS 滾動驅動動畫）。
- *   .zone-in：元素從畫面下方進入時淡入並微微上浮
- *   .zone-out：元素從畫面上方離開時淡出
- *   .zone-dim：元素從畫面上方離開時淡到 0.4（不完全消失）；可以和 .zone-in 一起用
- * 淡入淡出的捲動距離都跟元素自己的高度成比例：元素太矮（例如單獨一個標題）幾乎看不出漸變，
- * 所以要掛在夠高的區塊上（整個 section 或卡片），而不是個別的小元素。
- * 只在支援 animation-timeline 的瀏覽器、螢幕顯示、未要求減少動態效果時啟用；其他情況維持靜態頁面。
- * 上方全站 reduced-motion 規則擋不住滾動驅動動畫，所以這裡另外用 no-preference 限定。
- * 注意：
- *   - range 要在能捲到的最底之前結束，否則頁尾滾到底可能只到 0.99 透明度。
- *   - 同一個元素只能有一組 animation：不要掛在已有動畫的元素上（例如 Hero 的 .reveal）。
- *   - 不要掛在 preserve-3d 的元素上（例如 .card__flipper），opacity 會讓 3D 翻面失效。
- */
-@keyframes zone-in {
-  from {
-    opacity: 0;
-    translate: 0 24px;
-  }
-}
-
-@keyframes zone-out {
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes zone-dim {
-  to {
-    opacity: 0.4;
-  }
-}
-
-@supports (animation-timeline: view()) {
-  @media screen and (prefers-reduced-motion: no-preference) {
-    .zone-in {
-      /* 用個別屬性而不是 animation 簡寫：建置時壓縮工具會把 timeline 併進簡寫，瀏覽器不接受那種寫法 */
-      animation-name: zone-in;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 70%;
-    }
-
-    .zone-out {
-      animation-name: zone-out;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: view();
-      animation-range: exit 0% exit 80%;
-    }
-
-    .zone-dim {
-      animation-name: zone-dim;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: view();
-      animation-range: exit 0% exit 100%;
-    }
-
-    /* 同時進場和退場：兩組動畫列在一起（後面的 zone-dim 從 zone-in 的結果接著淡出） */
-    .zone-in.zone-dim {
-      animation-name: zone-in, zone-dim;
-      animation-timing-function: linear, linear;
-      animation-fill-mode: both, both;
-      animation-timeline: view(), view();
-      animation-range:
-        entry 0% entry 70%,
-        exit 0% exit 100%;
-    }
   }
 }

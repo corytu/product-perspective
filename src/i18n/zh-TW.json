@@ -28,9 +28,6 @@
   "success": {
     "title": "我怎麼衡量一個產品經理的成功",
     "intro": "產品經理負責產品全生命週期，必須權衡局勢、決定執行方向。我特別關注：",
-    "ui": {
-      "flipLabel": "翻面查看細節"
-    },
     "cards": [
       {
         "id": "value-decision",

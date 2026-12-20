@@ -2,9 +2,9 @@
 // 版面和首屏一致：左側是取樣自照片左緣的牆色，人像在右，照片左側漸隱融入底色；
 // 文字為名字與第一行 headline，皆讀自 src/i18n/zh-TW.json。
 //
-// 需要 Noto Sans TC 與 Fraunces 的 TTF（sharp 透過 fontconfig 找字型，不讀網站自架的 woff2）：
+// 需要 Noto Sans TC 與 Atkinson Hyperlegible Next 的 TTF（sharp 透過 fontconfig 找字型，不讀網站自架的 woff2）：
 //   FONT_DIR=/path/to/fonts node scripts/generate-og.mjs
-// 字型可從 https://github.com/google/fonts 的 ofl/notosanstc、ofl/fraunces 下載。
+// 字型可從 https://github.com/google/fonts 的 ofl/notosanstc、ofl/atkinsonhyperlegiblenext 下載。
 // 輸出檔會覆寫；只有改照片、名字或 headline 時才需要重跑。
 import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const fontDir = process.env.FONT_DIR;
 if (!fontDir) {
-  console.error('請用 FONT_DIR 指定放有 Noto Sans TC 與 Fraunces TTF 的資料夾');
+  console.error('請用 FONT_DIR 指定放有 Noto Sans TC 與 Atkinson Hyperlegible Next TTF 的資料夾');
   process.exit(1);
 }
 
@@ -71,9 +71,9 @@ const svg = `
   <image x="${photoX}" y="0" width="${photoW}" height="${photoH}" mask="url(#m)"
     xlink:href="data:image/jpeg;base64,${photo.toString('base64')}"/>
   <text x="80" y="285" font-family="Noto Sans TC" font-weight="700" font-size="84" letter-spacing="5" fill="#2b2b2f">${esc(t.name.primary)}</text>
-  <text x="80" y="345" font-family="Fraunces" font-weight="400" font-size="38" fill="#4a4a50">${esc(t.name.secondary)}</text>
+  <text x="80" y="345" font-family="Atkinson Hyperlegible Next" font-weight="400" font-size="38" fill="#4a4a50">${esc(t.name.secondary)}</text>
   <rect x="82" y="384" width="56" height="3" fill="#1a1f31"/>
-  <text x="80" y="452" font-family="Fraunces" font-weight="600" font-size="54" fill="#1a1f31">${esc(t.headline[0])}</text>
+  <text x="80" y="452" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="54" fill="#1a1f31">${esc(t.headline[0])}</text>
 </svg>`;
 
 const out = join(root, 'public/og.jpg');
