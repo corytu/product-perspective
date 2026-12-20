@@ -25,7 +25,7 @@ export interface ResumeParts {
 export function enhanceResumeHtml(html: string): ResumeParts {
   let name = '';
   let body = html.replace(/<h1[^>]*>([\s\S]*?)<\/h1>\s*/, (_, inner: string) => {
-    name = inner.replace(/<[^>]+>/g, '').trim();
+    name = inner.replace(/<[^>]*>/g, '').replace(/[<>]/g, '').trim();
     return '';
   });
 
