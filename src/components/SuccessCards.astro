@@ -10,13 +10,13 @@ const { t } = Astro.props;
 
 <section class="success" aria-labelledby="success-title">
   <div class="container">
-    <h2 id="success-title">{t.title}</h2>
-    <p class="success__intro">{t.intro}</p>
+    <h2 id="success-title" class="zone-in">{t.title}</h2>
+    <p class="success__intro zone-in">{t.intro}</p>
 
     <ul class="cards" role="list">
       {
         t.cards.map((card) => (
-          <li class="card" data-card>
+          <li class="card zone-in" data-card>
             {/*
               整張卡片由一個透明 button 覆蓋：點擊、Enter、空白鍵都會翻面，狀態同步到 aria-pressed。
               按鈕名稱 = 「翻面查看細節」+ 面向名稱。
