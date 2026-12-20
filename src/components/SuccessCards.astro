@@ -42,7 +42,16 @@ const { t } = Astro.props;
               </div>
               <div class="card__face card__back" id={`${card.id}-back`}>
                 <p class="card__label">{t.ui.backLabel}</p>
-                <p class="card__evidence">{card.evidence}</p>
+                {/* evidence 可以是字串（段落）或字串陣列（條列）；兩者都支援用 \n 換行 */}
+                {Array.isArray(card.evidence) ? (
+                  <ul class="card__evidence card__evidence--list">
+                    {card.evidence.map((item: string) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p class="card__evidence">{card.evidence}</p>
+                )}
               </div>
             </div>
           </li>
@@ -189,6 +198,13 @@ const { t } = Astro.props;
     margin-top: 0;
   }
 
+  /* 文案裡的 \n 顯示成換行（連續空白仍會合併） */
+  .card__belief,
+  .card__evidence,
+  .card__evidence li {
+    white-space: pre-line;
+  }
+
   .card__belief {
     margin: 0;
     font-size: 1.0625rem;
@@ -212,6 +228,20 @@ const { t } = Astro.props;
 
   .card__hint::after {
     content: ' →';
+  }
+
+  /* 卡片本身在外層 <ul> 裡，瀏覽器預設會把這層當成巢狀清單顯示空心圓，這裡指定實心圓點 */
+  .card__evidence--list {
+    list-style: disc;
+    padding-left: 1.2em;
+  }
+
+  .card__evidence--list li + li {
+    margin-top: 0.4em;
+  }
+
+  .card__evidence--list li::marker {
+    color: var(--accent-2);
   }
 
   .card__evidence {
