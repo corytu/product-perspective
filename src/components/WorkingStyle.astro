@@ -8,13 +8,13 @@ interface Props {
 const { t } = Astro.props;
 ---
 
-<section class="working" aria-labelledby="working-title">
+<section class="working zone-in" aria-labelledby="working-title">
   <div class="container working__inner">
-    <h2 id="working-title" class="zone-in">{t.title}</h2>
-    <ol class="working__points zone-in" role="list">
+    <h2 id="working-title">{t.title}</h2>
+    <ol class="working__points" role="list">
       {t.points.map((point) => <li>{point}</li>)}
     </ol>
-    <blockquote class="working__quote zone-in" lang="en">
+    <blockquote class="working__quote" lang="en">
       <p>{t.quote}</p>
     </blockquote>
   </div>

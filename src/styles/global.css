@@ -160,6 +160,9 @@ a {
  * 滾動進場 / 退場：跟著捲動進度淡入淡出（CSS 滾動驅動動畫）。
  *   .zone-in：元素從畫面下方進入時淡入並微微上浮
  *   .zone-out：元素從畫面上方離開時淡出
+ *   .zone-dim：元素從畫面上方離開時淡到 0.4（不完全消失）；可以和 .zone-in 一起用
+ * 淡入淡出的捲動距離都跟元素自己的高度成比例：元素太矮（例如單獨一個標題）幾乎看不出漸變，
+ * 所以要掛在夠高的區塊上（整個 section 或卡片），而不是個別的小元素。
  * 只在支援 animation-timeline 的瀏覽器、螢幕顯示、未要求減少動態效果時啟用；其他情況維持靜態頁面。
  * 上方全站 reduced-motion 規則擋不住滾動驅動動畫，所以這裡另外用 no-preference 限定。
  * 注意：
@@ -180,6 +183,12 @@ a {
   }
 }
 
+@keyframes zone-dim {
+  to {
+    opacity: 0.4;
+  }
+}
+
 @supports (animation-timeline: view()) {
   @media screen and (prefers-reduced-motion: no-preference) {
     .zone-in {
@@ -197,6 +206,25 @@ a {
       animation-fill-mode: both;
       animation-timeline: view();
       animation-range: exit 0% exit 80%;
+    }
+
+    .zone-dim {
+      animation-name: zone-dim;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+
+    /* 同時進場和退場：兩組動畫列在一起（後面的 zone-dim 從 zone-in 的結果接著淡出） */
+    .zone-in.zone-dim {
+      animation-name: zone-in, zone-dim;
+      animation-timing-function: linear, linear;
+      animation-fill-mode: both, both;
+      animation-timeline: view(), view();
+      animation-range:
+        entry 0% entry 70%,
+        exit 0% exit 100%;
     }
   }
 }
