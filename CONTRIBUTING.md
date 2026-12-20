@@ -1,5 +1,12 @@
 # Contributing
 
+以下是本 repo 作者的 commit 與 PR 慣例。若你 fork 了這個專案，請依自己的需求修改；`CLAUDE.md` 會匯入本檔，改了也會影響 Claude Code 的行為。
+
+## 歡迎貢獻的範圍
+
+- 歡迎針對網站架構（程式碼、建置、無障礙、文件）提 Issue 或 Pull Request。
+- 個人內容（履歷、照片、首頁文案）僅由作者本人維護，不接受修改。
+
 ## Commit 訊息
 
 - 以英文撰寫，採祈使句、簡短描述變更即可（例如 `Trim extra strengths/gaps to the first three`），不需要 Conventional Commits 前綴（`feat:`、`fix:` 等）。

@@ -1,10 +1,90 @@
 # product-perspective
 
-涂玉臻（Yu-Zhen Tu）的個人網站（Astro 靜態網站）。
+涂玉臻（Yu-Zhen Tu）的個人網站：產品經理的自我介紹與履歷。以 Astro 建置的純靜態網站，部署在 Cloudflare Workers。
 
-1. 用 VS Code 開啟專案，選「Reopen in Container」；容器建立時會自動執行 `npm install`。
+- 線上網址：<https://product-perspective.yuzhentu.workers.dev>
+- 頁面：首頁 `/`、履歷 `/resume`
+- 歡迎 fork 這個網站架構改成自己的，請先看〈[Fork 指南](#fork-指南)〉與〈[授權](#授權)〉。
+
+> [!NOTE]
+> **AI 免責聲明**
+>
+> - 本專案的程式碼與文件由 [Claude Code](https://claude.com/claude-code)（Anthropic）協助撰寫，作者審閱後採用並負責最終內容。
+> - AI 產生的內容可能含有錯誤，或不符合最佳實務。本專案依 MIT 授權「按現狀提供」，不附任何形式的擔保；fork 或沿用前，請自行審閱、測試。
+> - 履歷與個人陳述，以作者本人發布的版本（網站與 [LinkedIn](https://www.linkedin.com/in/yu-zhen-tu-251805135/)）為準。
+
+## 技術架構
+
+| 層面 | 採用 | 位置 |
+| --- | --- | --- |
+| 框架 | Astro 7，純靜態輸出（`output: 'static'`）。`build.format: 'file'` 搭配 `trailingSlash: 'never'`，讓 `dist/resume.html` 以 `/resume` 提供 | `astro.config.mjs` |
+| 內容 | 履歷是 Markdown，建置時由 `resume-html.ts` 加工（抽出名字、外部連結開新分頁、日期區間、職位區塊）；首頁文案是 JSON | `src/content/resume.md`、`src/lib/resume-html.ts`、`src/i18n/zh-TW.json` |
+| 多語系 | Astro i18n 路由：預設 `zh-TW`（無網址前綴），已保留 `en`，但目前只有 `zh-TW` 字典 | `astro.config.mjs`、`src/i18n/index.ts` |
+| 樣式與元件 | 原生 CSS，沒有 CSS 框架；`.astro` 元件組成頁面 | `src/styles/global.css`、`src/components/` |
+| 字型 | Astro 字型 API，建置時從 Google Fonts 下載並自架（Noto Sans TC、Fraunces） | `astro.config.mjs` |
+| SEO 與分享 | `@astrojs/sitemap`、canonical、Open Graph / Twitter card、`robots.txt`、分享預覽圖 | `src/layouts/Base.astro`、`public/` |
+| 部署 | Cloudflare Workers 靜態資源（Wrangler 上傳 `dist/`），不需要 Worker 程式或 adapter | `wrangler.jsonc` |
+| 開發環境 | Dev Container（Node.js 映像，內建 Claude Code 與 GitHub CLI） | `.devcontainer/` |
+
+## Repository 內容
+
+```text
+.
+├── .devcontainer/           # Dev Container 設定（容器建立時自動 npm ci）
+├── public/                  # 原樣輸出的靜態檔：favicon.svg、og.jpg、robots.txt
+├── scripts/
+│   └── generate-og.mjs      # 產生分享預覽圖 public/og.jpg
+├── src/
+│   ├── assets/              # 由 Astro 處理的圖片（形象照）
+│   ├── components/          # Hero、SuccessCards、WorkingStyle、SiteFooter
+│   ├── content/resume.md    # 履歷內容
+│   ├── i18n/                # 首頁文案（zh-TW.json）與語系查詢
+│   ├── layouts/Base.astro   # <head>、SEO / Open Graph meta
+│   ├── lib/resume-html.ts   # 履歷 HTML 的建置時加工
+│   ├── pages/               # index.astro（首頁）、resume.astro（履歷）
+│   └── styles/global.css
+├── astro.config.mjs         # Astro 設定（site、i18n、字型、sitemap）
+├── wrangler.jsonc           # Cloudflare Workers 靜態資源設定
+├── CLAUDE.md                # Claude Code 的專案指示（匯入 CONTRIBUTING.md）
+├── CONTRIBUTING.md          # commit 與 PR 慣例
+└── LICENSE.txt              # MIT 授權（僅涵蓋程式碼，見〈授權〉）
+```
+
+## 快速開始
+
+1. 用 VS Code 開啟專案，選「Reopen in Container」；容器建立時會自動安裝相依套件。
 2. 在容器內的終端機執行 `npm run dev`（等同 `astro dev --host`）。
 3. 在宿主機瀏覽器開啟 <http://localhost:4321>。
-4. 其他指令：`npm run build` 輸出靜態網站到 `dist/`，`npm run preview` 預覽建置結果。
+4. 其他指令：
+   - `npm run build`：輸出靜態網站到 `dist/`
+   - `npm run preview`：預覽建置結果
+   - `npm run deploy`：建置後用 Wrangler 部署到 Cloudflare（需先 `npx wrangler login`）
 5. 履歷內容只要改 `src/content/resume.md`；首頁文案在 `src/i18n/zh-TW.json`。
 6. 分享預覽圖 `public/og.jpg` 由 `scripts/generate-og.mjs` 產生，改了照片、名字或第一行 headline 才需要重跑（用法見腳本開頭註解）。
+
+## Fork 指南
+
+要把這個網站改成自己的，請逐項替換下列個人資訊與設定：
+
+- [ ] `astro.config.mjs`：`site` 改成自己的網址（canonical、`og:image`、sitemap 都依此產生）
+- [ ] `public/robots.txt`：`Sitemap:` 網址寫死了網域
+- [ ] `wrangler.jsonc` 與 `package.json`：`name`
+- [ ] `src/i18n/zh-TW.json`：全部文案、LinkedIn / GitHub 連結、版權列
+- [ ] `src/content/resume.md`：換成自己的履歷
+- [ ] 寫死在程式裡的個人資訊（不在 `zh-TW.json`）：
+  - `src/pages/resume.astro`：LinkedIn 與原始碼連結、版權
+  - `src/layouts/Base.astro`：`og:site_name`、`ogImageAlt`
+- [ ] 圖片：
+  - `src/assets/portrait-cropped.webp`（形象照）
+  - `public/og.jpg`（用 `scripts/generate-og.mjs` 重新產生，需以 `FONT_DIR` 提供字型）
+  - `public/favicon.svg`
+- [ ] `CONTRIBUTING.md`：改成自己的 commit / PR 慣例（`CLAUDE.md` 會匯入它）
+
+## 授權
+
+- **程式碼**以 [MIT 授權](LICENSE.txt)釋出，可自由使用、修改與散布。
+- **個人內容不在 MIT 授權範圍內，保留所有權利**，包含履歷（`src/content/resume.md`）、形象照（`src/assets/portrait-cropped.webp`）、分享預覽圖（`public/og.jpg`）與首頁文案（`src/i18n/zh-TW.json`）。fork 時請替換成自己的內容。
+
+## 貢獻
+
+歡迎對網站架構提 Issue 或 Pull Request；commit 與 PR 慣例見 [CONTRIBUTING.md](CONTRIBUTING.md)。
