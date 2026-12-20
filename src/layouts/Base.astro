@@ -1,0 +1,30 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  /** 預設用目前路由的語系（i18n 設定），履歷頁固定傳 'en' */
+  lang?: string;
+}
+
+const { title, description, lang = Astro.currentLocale ?? 'zh-TW' } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#efefeb" />
+    <Font cssVariable="--font-sans" />
+    <Font cssVariable="--font-display" preload />
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

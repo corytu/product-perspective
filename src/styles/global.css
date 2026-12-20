@@ -1,0 +1,157 @@
+/*
+ * 配色取樣自 src/assets/portrait-cropped.webp：
+ *   牆面米白 #efefeb（左緣由上到下 #eaeae7 → #d6d4d0）
+ *   炭灰西裝 #36363b / 暗部 #2b2b2f
+ *   海軍藍高領 #1a1f31
+ *   橄欖綠長褲 #353025（陰影中取樣；介面上提亮後少量使用）
+ */
+:root {
+  --wall: #efefeb;
+  --wall-top: #eaeae7;
+  --wall-bottom: #d6d4d0;
+  --charcoal: #2b2b2f;
+  --charcoal-soft: #36363b;
+  --navy: #1a1f31;
+  --olive: #353025;
+
+  /* 主題變數（深色模式會覆寫） */
+  --bg: var(--wall);
+  --surface: #f8f8f5;
+  --text: var(--charcoal);
+  --text-muted: #55555c;
+  --accent: var(--navy);
+  --accent-2: #5a533f;
+  --border: #d9d8d2;
+  --focus: var(--navy);
+
+  --radius: 14px;
+  --content-width: 1180px;
+  --gutter: clamp(20px, 5vw, 56px);
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17181b;
+    --surface: #222327;
+    --text: #ecece7;
+    --text-muted: #b3b3ad;
+    --accent: #a9b6da;
+    --accent-2: #b9b195;
+    --border: #34353a;
+    --focus: #c9d3ef;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans), sans-serif;
+  font-size: 1.0625rem; /* 17px */
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.3;
+  margin: 0;
+}
+
+h2 {
+  font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+  font-weight: 700;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.container {
+  width: min(100% - 2 * var(--gutter), var(--content-width));
+  margin-inline: auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 共用按鈕 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.6em 1.4em;
+  border-radius: 999px;
+  border: 2px solid var(--navy);
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.btn--primary {
+  background: var(--navy);
+  color: #fff;
+}
+
+.btn--primary:hover {
+  background: #2b3350;
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--navy);
+}
+
+.btn--ghost:hover {
+  background: rgb(26 31 49 / 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,237 @@
+---
+import { Picture } from 'astro:assets';
+import portrait from '../assets/portrait-cropped.webp';
+import type { Strings } from '../i18n';
+
+interface Props {
+  t: Strings['hero'];
+}
+
+const { t } = Astro.props;
+---
+
+<section class="hero" aria-labelledby="hero-name">
+  <div class="hero__photo">
+    <Picture
+      src={portrait}
+      alt={t.portraitAlt}
+      formats={['avif']}
+      fallbackFormat="webp"
+      quality={80}
+      widths={[480, 720, 960, 1280, 1600, 2198]}
+      sizes="(min-width: 768px) min(1170px, 130vh), 127vw"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+  </div>
+
+  <div class="hero__text">
+    <h1 id="hero-name" class="hero__name reveal" style="--i: 0">
+      <span class="hero__name-primary">{t.name.primary}</span>
+      <span class="hero__name-secondary" lang="en">{t.name.secondary}</span>
+    </h1>
+    <p class="hero__headline" lang="en">
+      {
+        t.headline.map((line, i) => (
+          <span class="hero__line reveal" style={`--i: ${i + 1}`}>
+            {line}
+          </span>
+        ))
+      }
+    </p>
+    <div class="hero__actions reveal" style="--i: 4">
+      <a class="btn btn--primary" href={t.actions.resume.href}>{t.actions.resume.label}</a>
+      <a class="btn btn--ghost" href={t.actions.linkedin.href} target="_blank" rel="noopener">
+        {t.actions.linkedin.label}
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  /*
+   * 首屏在深色模式下仍維持照片原色：這裡直接用固定色，不用會被深色主題覆寫的 --bg / --text。
+   * 背景漸層的色標取樣自照片左緣（由上到下），照片左側再用 mask 漸隱，兩者之間就看不出接縫。
+   */
+  .hero {
+    --hero-ink: var(--charcoal);
+    --hero-muted: #4a4a50;
+    --photo-ratio: 1.2647; /* 2198 / 1738 */
+
+    position: relative;
+    overflow: hidden;
+    color: var(--hero-ink);
+    /* 手機：照片底緣的牆色，接到下方文字區 */
+    background: #d6d4d0;
+  }
+
+  /* ---------- 手機：上下排列 ---------- */
+  .hero__photo {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    /* 底部漸隱到照片底緣的牆色，接到下方文字區 */
+    -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent);
+    mask-image: linear-gradient(to bottom, #000 82%, transparent);
+  }
+
+  .hero__photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* 人像中心約在照片寬度 57% 處 */
+    object-position: 57% 30%;
+  }
+
+  .hero__text {
+    position: relative;
+    padding: 4px var(--gutter) 56px;
+  }
+
+  .hero__name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2em 0.6em;
+  }
+
+  .hero__name-primary {
+    font-size: clamp(2.5rem, 1.6rem + 3vw, 3.25rem);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .hero__name-secondary {
+    font-family: var(--font-display), serif;
+    font-size: clamp(1.25rem, 1rem + 1vw, 1.625rem);
+    font-weight: 400;
+    color: var(--hero-muted);
+  }
+
+  .hero__headline {
+    margin: 0.9em 0 0;
+    font-family: var(--font-display), serif;
+    line-height: 1.35;
+  }
+
+  .hero__line {
+    display: block;
+    font-size: clamp(1.0625rem, 0.95rem + 0.6vw, 1.375rem);
+    color: var(--hero-muted);
+  }
+
+  .hero__line + .hero__line {
+    margin-top: 0.35em;
+  }
+
+  .hero__line:first-child {
+    font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 2rem;
+  }
+
+  /* ---------- 平板以上：人像在右、文字在左 ---------- */
+  @media (min-width: 768px) {
+    .hero {
+      /* 首屏高度：不超過視窗高，也隨寬度縮放，讓 768px 時人像左側仍留得出文字區 */
+      --hero-h: clamp(520px, min(100svh, 64vw), 920px);
+      --photo-w: calc(var(--hero-h) * var(--photo-ratio));
+      /* 照片右側只有空牆，可以推出畫面外，讓人像更靠右 */
+      --photo-shift: calc(var(--photo-w) * 0.18);
+
+      display: flex;
+      align-items: center;
+      min-height: var(--hero-h);
+      background: linear-gradient(
+        to bottom,
+        #eaeae7 0%,
+        #edede9 5%,
+        #efefeb 15%,
+        #f0f0ed 30%,
+        #efeeec 45%,
+        #ecebe7 60%,
+        #e8e7e3 70%,
+        #e2e1dd 80%,
+        #dcdbd6 90%,
+        #d6d4d0 100%
+      );
+    }
+
+    .hero__photo {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: calc(-1 * var(--photo-shift));
+      width: var(--photo-w);
+      aspect-ratio: auto;
+      /*
+       * 照片左側約 38% 是空牆：用緩和曲線從透明漸變到不透明，和左側底色融合。
+       * 用多個色標模擬 ease-in-out，避免線性漸層結束處出現一條看得出的直線。
+       */
+      --fade: linear-gradient(
+        to right,
+        rgb(0 0 0 / 0) 0%,
+        rgb(0 0 0 / 0.05) 4%,
+        rgb(0 0 0 / 0.18) 9%,
+        rgb(0 0 0 / 0.38) 14%,
+        rgb(0 0 0 / 0.62) 19%,
+        rgb(0 0 0 / 0.82) 24%,
+        rgb(0 0 0 / 0.95) 29%,
+        #000 34%
+      );
+      -webkit-mask-image: var(--fade);
+      mask-image: var(--fade);
+    }
+
+    .hero__photo :global(img) {
+      object-position: center;
+    }
+
+    .hero__text {
+      /* 文字區右界 = 人像左緣（約照片寬度 38% 處）再留一點距離 */
+      width: calc(100% - var(--photo-w) + var(--photo-shift) + var(--photo-w) * 0.36);
+      padding: 48px 24px 48px max(var(--gutter), (100% - var(--content-width)) / 2);
+    }
+
+    .hero__text > * {
+      max-width: 620px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero {
+      --photo-shift: calc(var(--photo-w) * 0.08);
+    }
+  }
+
+  /* ---------- 依序淡入（總長 ≤ 1.5 秒） ---------- */
+  .reveal {
+    animation: reveal 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i) * 0.2s);
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* 減少動態效果：直接顯示，不做動畫 */
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      animation: none;
+    }
+  }
+</style>

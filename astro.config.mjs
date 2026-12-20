@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
@@ -12,4 +12,22 @@ export default defineConfig({
       prefixDefaultLocale: false,
     },
   },
+  // 建置時從 Google Fonts 下載並自架字型（不外連 Google 的 CSS，避免阻塞渲染）
+  fonts: [
+    {
+      provider: fontProviders.google(),
+      name: 'Noto Sans TC',
+      cssVariable: '--font-sans',
+      weights: ['400 700'], // 可變字重：一組字檔涵蓋 400–700，@font-face 數量只有固定字重的三分之一
+      fallbacks: ['PingFang TC', 'Microsoft JhengHei', 'sans-serif'],
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'Fraunces',
+      cssVariable: '--font-display',
+      weights: ['400 600'],
+      subsets: ['latin'],
+      fallbacks: ['Georgia', 'serif'],
+    },
+  ],
 });
