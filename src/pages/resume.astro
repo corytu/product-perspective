@@ -1,0 +1,255 @@
+---
+// 履歷固定是英文：內容在建置時從 src/content/resume.md 產生，之後只要改那個檔案。
+import Base from '../layouts/Base.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { compiledContent } from '../content/resume.md';
+import { enhanceResumeHtml } from '../lib/resume-html';
+
+const { name, body } = enhanceResumeHtml(await compiledContent());
+
+const linkedin = 'https://www.linkedin.com/in/yu-zhen-tu-251805135/';
+
+const footer = {
+  links: {
+    home: { label: 'Home', href: '/' },
+    linkedin: { label: 'LinkedIn', href: linkedin },
+    source: { label: 'Source code', href: 'https://github.com/corytu/product-perspective' },
+  },
+  copyright: '© {year} Yu-Zhen Tu',
+};
+---
+
+<Base
+  lang="en"
+  title={`${name} — Resume`}
+  description={`Resume of ${name}, product manager in AI-driven healthcare and regulated software (SaMD).`}
+>
+  <nav class="resume-nav" aria-label="Site">
+    <div class="resume-wrap resume-nav__inner">
+      <a href="/">← Home</a>
+      <button type="button" class="resume-print" data-print>Print / Save as PDF</button>
+    </div>
+  </nav>
+
+  <main class="resume-wrap resume">
+    <header class="resume__header">
+      <h1>{name}</h1>
+      <p class="resume__contact">
+        <a href={linkedin} target="_blank" rel="noopener">LinkedIn</a>
+      </p>
+    </header>
+    <div class="resume__body" set:html={body} />
+  </main>
+
+  <SiteFooter t={footer} />
+</Base>
+
+<script>
+  document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+</script>
+
+<style>
+  .resume-wrap {
+    width: min(100% - 2 * var(--gutter), 760px);
+    margin-inline: auto;
+  }
+
+  .resume-nav {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .resume-nav__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 60px;
+    font-size: 0.9375rem;
+  }
+
+  .resume-nav a {
+    color: var(--text);
+    text-underline-offset: 4px;
+    padding-block: 8px;
+  }
+
+  .resume-print {
+    min-height: 40px;
+    padding: 0.4em 1em;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+
+  .resume-print:hover {
+    border-color: var(--text-muted);
+  }
+
+  /*
+   * 履歷是英文：內文先用系統西文字體，中文字（公司名稱）再退回 Noto Sans TC。
+   * 直接用 Noto Sans TC 的話，英文彎引號 ’ “ ” 會以全形顯示，左右多出一大格。
+   */
+  .resume {
+    font-family:
+      system-ui,
+      -apple-system,
+      'Segoe UI',
+      Roboto,
+      'Helvetica Neue',
+      Arial,
+      var(--font-sans),
+      sans-serif;
+    padding-block: clamp(40px, 7vw, 72px);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .resume__header h1 {
+    font-family: var(--font-display), serif;
+    font-size: clamp(2.25rem, 1.8rem + 2vw, 3rem);
+    font-weight: 600;
+  }
+
+  .resume__contact {
+    margin: 0.4rem 0 0;
+  }
+
+  .resume__body :global(h2) {
+    margin: 2.6rem 0 0.9rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-display), serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .resume__body :global(h3),
+  .resume__body :global(h4) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 1rem;
+  }
+
+  .resume__body :global(h3) {
+    margin: 1.6rem 0 0.25rem;
+    font-size: 1.1875rem;
+    font-weight: 700;
+  }
+
+  .resume__body :global(h4) {
+    margin: 0.9rem 0 0.35rem;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  .resume__body :global(h3 a) {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+
+  /* 日期靠右、較淡 */
+  .resume__body :global(.date) {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .resume__body :global(p) {
+    margin: 0.4rem 0;
+  }
+
+  .resume__body :global(ul) {
+    margin: 0.4rem 0;
+    padding-left: 1.2em;
+  }
+
+  .resume__body :global(li + li) {
+    margin-top: 0.35rem;
+  }
+
+  .resume__body :global(a) {
+    text-underline-offset: 3px;
+  }
+
+  /* ---------- 列印（A4） ---------- */
+  @media print {
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+
+    /* 不論螢幕是否為深色模式，列印一律白底黑字 */
+    :global(:root) {
+      --bg: #fff;
+      --text: #000;
+      --text-muted: #444;
+      --accent: #000;
+      --border: #bbb;
+    }
+
+    .resume-nav {
+      display: none;
+    }
+
+    .resume-wrap {
+      width: auto;
+    }
+
+    .resume {
+      padding: 0;
+      font-size: 10pt;
+      line-height: 1.45;
+    }
+
+    .resume__header h1 {
+      font-size: 22pt;
+    }
+
+    .resume__body :global(h2) {
+      margin-top: 14pt;
+      font-size: 13pt;
+      color: #000;
+      break-after: avoid;
+    }
+
+    .resume__body :global(h3),
+    .resume__body :global(h4) {
+      break-after: avoid;
+    }
+
+    .resume__body :global(h3) {
+      font-size: 11pt;
+    }
+
+    .resume__body :global(h4) {
+      font-size: 10.5pt;
+      color: #333;
+    }
+
+    .resume__body :global(.date) {
+      font-size: 9pt;
+      color: #444;
+    }
+
+    /* 一個職位不要被切到兩頁 */
+    .resume__body :global(.role),
+    .resume__body :global(li) {
+      break-inside: avoid;
+    }
+
+    .resume__body :global(a),
+    .resume__contact a {
+      color: inherit;
+    }
+  }
+</style>
