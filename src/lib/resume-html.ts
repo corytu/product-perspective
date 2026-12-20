@@ -22,10 +22,20 @@ export interface ResumeParts {
   body: string;
 }
 
+function stripTags(input: string): string {
+  let previous: string;
+  let output = input;
+  do {
+    previous = output;
+    output = output.replace(/<[^>]*>/g, '');
+  } while (output !== previous);
+  return output.replace(/[<>]/g, '');
+}
+
 export function enhanceResumeHtml(html: string): ResumeParts {
   let name = '';
   let body = html.replace(/<h1[^>]*>([\s\S]*?)<\/h1>\s*/, (_, inner: string) => {
-    name = inner.replace(/<[^>]*>/g, '').replace(/[<>]/g, '').trim();
+    name = stripTags(inner).trim();
     return '';
   });
 
