@@ -92,10 +92,9 @@
       },
       "source": {
         "label": "本網站原始碼",
-        "href": "https://github.com/TODO-owner/TODO-repo"
+        "href": "https://github.com/corytu/product-perspective"
       }
     },
-    "_todo": "source.href 是 placeholder，等 GitHub repo 網址確定後替換。",
     "copyright": "© {year} Yu-Zhen Tu"
   }
 }

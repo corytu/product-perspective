@@ -1,0 +1,72 @@
+---
+import type { Strings } from '../i18n';
+
+interface Props {
+  t: Strings['workingStyle'];
+}
+
+const { t } = Astro.props;
+---
+
+<section class="working" aria-labelledby="working-title">
+  <div class="container working__inner">
+    <h2 id="working-title">{t.title}</h2>
+    <ol class="working__points" role="list">
+      {t.points.map((point) => <li>{point}</li>)}
+    </ol>
+    <blockquote class="working__quote" lang="en">
+      <p>{t.quote}</p>
+    </blockquote>
+  </div>
+</section>
+
+<style>
+  .working {
+    padding-block: clamp(64px, 9vw, 112px);
+    border-top: 1px solid var(--border);
+  }
+
+  /* 和其他區塊左側對齊，只限制內容寬度 */
+  .working__inner > * {
+    max-width: 880px;
+  }
+
+  .working__points {
+    list-style: none;
+    counter-reset: point;
+    margin: clamp(24px, 4vw, 40px) 0 0;
+    padding: 0;
+    display: grid;
+    gap: 18px;
+  }
+
+  .working__points li {
+    counter-increment: point;
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    align-items: baseline;
+    font-size: 1.0625rem;
+  }
+
+  .working__points li::before {
+    content: counter(point, decimal-leading-zero);
+    font-family: var(--font-display), serif;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--accent-2);
+  }
+
+  .working__quote {
+    margin: clamp(40px, 6vw, 64px) 0 0;
+    padding: 0;
+  }
+
+  .working__quote p {
+    margin: 0;
+    font-family: var(--font-display), serif;
+    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+    font-style: italic;
+    line-height: 1.35;
+    color: var(--accent);
+  }
+</style>

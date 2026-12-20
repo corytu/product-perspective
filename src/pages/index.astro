@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import SuccessCards from '../components/SuccessCards.astro';
+import WorkingStyle from '../components/WorkingStyle.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import { getStrings } from '../i18n';
 
 const t = getStrings(Astro.currentLocale);
@@ -11,5 +13,7 @@ const t = getStrings(Astro.currentLocale);
   <main>
     <Hero t={t.hero} />
     <SuccessCards t={t.success} />
+    <WorkingStyle t={t.workingStyle} />
   </main>
+  <SiteFooter t={t.footer} />
 </Base>
