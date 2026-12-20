@@ -14,36 +14,146 @@ const { t } = Astro.props;
     <p class="success__intro">{t.intro}</p>
 
     {/*
-      每一列是「主張 → 證據」：左邊是面向與我的看法，右邊是實績與細節。
-      版面參考 SaMD 的追溯矩陣（需求對應驗證證據），細節一律直接顯示。
+      手機與沒有 JS 時：每一列是「主張 → 證據」，左邊是面向與我的看法，右邊是實績與細節。
+      寬螢幕（≥ 900px）由下方 script 切換成「工作清單」：左邊列出五個面向與實績，右邊只顯示選取面向的證據，
+      整段在一個畫面內，面試簡報時用 ↑ / ↓ 切換即可。版面參考醫療影像判讀的 worklist。
+      清單用 ARIA tabs 模式（role="tablist"），預設 hidden，由 script 開啟。
     */}
-    <ul class="claims" role="list">
-      {
-        t.cards.map((card) => (
-          <li class="claim">
-            <div class="claim__head">
-              <h3 class="claim__title">{card.title}</h3>
-              <p class="claim__belief">{card.belief}</p>
-            </div>
-            <div class="claim__evidence">
-              {card.highlight && <p class="claim__result">{card.highlight}</p>}
-              {/* detail 可以是字串（段落）或字串陣列（條列）；兩者都支援用 \n 換行 */}
-              {Array.isArray(card.detail) ? (
-                <ul class="claim__detail claim__detail--list">
-                  {card.detail.map((item: string) => (
-                    <li>{item}</li>
-                  ))}
-                </ul>
-              ) : (
-                <p class="claim__detail">{card.detail}</p>
-              )}
-            </div>
-          </li>
-        ))
-      }
-    </ul>
+    <div class="claims-wrap" data-claims>
+      <div class="claims__index" role="tablist" aria-orientation="vertical" aria-labelledby="success-title" hidden>
+        {
+          t.cards.map((card, i) => (
+            <button
+              class="claims__tab"
+              type="button"
+              role="tab"
+              id={`${card.id}-tab`}
+              aria-controls={`${card.id}-panel`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? 0 : -1}
+            >
+              <span class="claims__tab-title">{card.title}</span>
+              {card.highlight && <span class="claims__tab-result">{card.highlight}</span>}
+            </button>
+          ))
+        }
+      </div>
+
+      <ul class="claims" role="list">
+        {
+          t.cards.map((card) => (
+            <li class="claim" id={`${card.id}-panel`} data-claim={card.id}>
+              <div class="claim__head">
+                <h3 class="claim__title">{card.title}</h3>
+                <p class="claim__belief">{card.belief}</p>
+              </div>
+              <div class="claim__evidence">
+                {card.highlight && <p class="claim__result">{card.highlight}</p>}
+                {/* detail 可以是字串（段落）或字串陣列（條列）；兩者都支援用 \n 換行 */}
+                {Array.isArray(card.detail) ? (
+                  <ul class="claim__detail claim__detail--list">
+                    {card.detail.map((item: string) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p class="claim__detail">{card.detail}</p>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
   </div>
 </section>
+
+<script>
+  // 寬螢幕切換成工作清單（ARIA tabs，垂直方向）：
+  //   點擊或 ↑ / ↓ / Home / End 切換面向；選取的面向寫進網址 hash（例如 #cost-control），可以直接分享或在簡報時開啟。
+  // 視窗變窄時還原成逐列顯示。
+  // 面向的 id 是「<id>-panel」，頁面上沒有元素對應 hash 本身：瀏覽器不會自己捲動或聚焦，
+  // 由這裡在版面切換後再捲到正確位置（否則先捲到逐列版面的位置，切換成清單後就錯位了）。
+  const WIDE = window.matchMedia('(min-width: 900px)');
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-claims]')) {
+    const index = root.querySelector<HTMLElement>('[role="tablist"]');
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls') ?? ''));
+    if (!index || panels.some((p) => !p)) continue;
+
+    let current = 0;
+
+    const select = (i: number, { focus = false, updateHash = false } = {}) => {
+      current = i;
+      tabs.forEach((tab, j) => {
+        const on = j === i;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+        panels[j]!.classList.toggle('is-active', on);
+      });
+      if (focus) tabs[i].focus();
+      if (updateHash) history.replaceState(null, '', `#${panels[i]!.dataset.claim}`);
+    };
+
+    const fromHash = () => {
+      const i = panels.findIndex((p) => `#${p!.dataset.claim}` === location.hash);
+      return i === -1 ? null : i;
+    };
+
+    // 清單版面捲到整個區塊（標題 + 清單在同一畫面）；逐列版面捲到該列
+    const reveal = (i: number) => {
+      const target = WIDE.matches ? root.closest('section') : panels[i];
+      target?.scrollIntoView({ block: 'start' });
+    };
+
+    const apply = () => {
+      const wide = WIDE.matches;
+      root.classList.toggle('is-worklist', wide);
+      index.hidden = !wide;
+      for (const panel of panels) {
+        if (wide) {
+          panel!.setAttribute('role', 'tabpanel');
+          panel!.setAttribute('aria-labelledby', `${panel!.id}-tab`);
+          panel!.tabIndex = 0;
+        } else {
+          panel!.removeAttribute('role');
+          panel!.removeAttribute('aria-labelledby');
+          panel!.removeAttribute('tabindex');
+        }
+      }
+      if (wide) select(fromHash() ?? current);
+    };
+
+    tabs.forEach((tab, i) => tab.addEventListener('click', () => select(i, { updateHash: true })));
+
+    index.addEventListener('keydown', (e) => {
+      const last = tabs.length - 1;
+      const next = {
+        ArrowDown: current === last ? 0 : current + 1,
+        ArrowUp: current === 0 ? last : current - 1,
+        Home: 0,
+        End: last,
+      }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      select(next, { focus: true, updateHash: true });
+    });
+
+    window.addEventListener('hashchange', () => {
+      const i = fromHash();
+      if (i === null) return;
+      if (WIDE.matches) select(i);
+      reveal(i);
+    });
+
+    WIDE.addEventListener('change', apply);
+    apply();
+
+    const initial = fromHash();
+    if (initial !== null) reveal(initial);
+  }
+</script>
 
 <style>
   .success {
@@ -131,5 +241,114 @@ const { t } = Astro.props;
 
   .claim__detail--list li::marker {
     color: var(--accent-2);
+  }
+  /* ---------- 寬螢幕：工作清單（左邊選面向，右邊看證據） ---------- */
+  .is-worklist {
+    display: grid;
+    grid-template-columns: minmax(16rem, 1fr) 2fr;
+    margin-top: clamp(32px, 5vw, 56px);
+    border-block: 1px solid var(--border);
+  }
+
+  .claims__index {
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border);
+  }
+
+  .claims__tab {
+    display: grid;
+    gap: 2px;
+    padding: 14px 20px 14px 18px;
+    border: 0;
+    border-left: 3px solid transparent;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .claims__tab + .claims__tab {
+    border-top: 1px solid var(--border);
+  }
+
+  .claims__tab:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .claims__tab-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .claims__tab-result {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+
+  .claims__tab:hover .claims__tab-title {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* 選取中的面向：左側實線與海軍藍，像判讀清單上目前開啟的那一筆 */
+  .claims__tab[aria-selected='true'] {
+    border-left-color: var(--accent);
+    background: var(--surface);
+  }
+
+  .claims__tab[aria-selected='true'] .claims__tab-title,
+  .claims__tab[aria-selected='true'] .claims__tab-result {
+    color: var(--accent);
+  }
+
+  /* 所有證據疊在同一格：區塊高度固定為最高的一則，切換時版面不跳動 */
+  .is-worklist .claims {
+    display: grid;
+    margin: 0;
+    border: 0;
+  }
+
+  .is-worklist .claim {
+    grid-area: 1 / 1;
+    display: block;
+    padding: 24px 0 24px clamp(32px, 4vw, 56px);
+    border: 0;
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  .is-worklist .claim.is-active {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.2s ease;
+  }
+
+  .is-worklist .claim:focus-visible {
+    outline-offset: -3px;
+  }
+
+  /* 面向名稱已在左邊清單上；右邊是「看法 → 實績 → 證據」，實績當標題，簡報時視線先落在這裡 */
+  .is-worklist .claim__title {
+    display: none;
+  }
+
+  .is-worklist .claim__belief {
+    margin: 0;
+  }
+
+  .is-worklist .claim__evidence {
+    margin-top: 0.4rem;
+  }
+
+  .is-worklist .claim__result {
+    font-size: 1.75rem;
+  }
+
+  .is-worklist .claim__detail {
+    margin-top: 1.1rem;
   }
 </style>
