@@ -14,9 +14,10 @@ const { t } = Astro.props;
     <p class="success__intro">{t.intro}</p>
 
     {/*
-      手機與沒有 JS 時：每一列是「主張 → 證據」，左邊是面向與我的看法，右邊是實績與細節。
-      寬螢幕（≥ 900px）由下方 script 切換成「工作清單」：左邊列出五個面向與實績，右邊只顯示選取面向的證據，
+      手機與沒有 JS 時：每一列是「主張 → 證據」，左邊是面向與我的信念，右邊是實績與細節。
+      寬螢幕（≥ 900px）由下方 script 切換成「工作清單」：左邊列出五個面向與信念，右邊只顯示選取面向的證據，
       整段在一個畫面內，面試簡報時用 ↑ / ↓ 切換即可。版面參考醫療影像判讀的 worklist。
+      清單放信念而不是實績：口頭簡報時先講為什麼，再點進去看實績。
       清單用 ARIA tabs 模式（role="tablist"），預設 hidden，由 script 開啟。
     */}
     <div class="claims-wrap" data-claims>
@@ -33,7 +34,7 @@ const { t } = Astro.props;
               tabindex={i === 0 ? 0 : -1}
             >
               <span class="claims__tab-title">{card.title}</span>
-              {card.highlight && <span class="claims__tab-result">{card.highlight}</span>}
+              <span class="claims__tab-belief">{card.belief}</span>
             </button>
           ))
         }
@@ -199,6 +200,7 @@ const { t } = Astro.props;
   }
 
   /* 文案裡的 \n 顯示成換行（連續空白仍會合併） */
+  .claims__tab-belief,
   .claim__belief,
   .claim__detail,
   .claim__detail li {
@@ -283,10 +285,11 @@ const { t } = Astro.props;
     line-height: 1.4;
   }
 
-  .claims__tab-result {
+  .claims__tab-belief {
     font-size: 0.9375rem;
     line-height: 1.5;
     color: var(--text-muted);
+    text-wrap: pretty;
   }
 
   .claims__tab:hover .claims__tab-title {
@@ -301,7 +304,7 @@ const { t } = Astro.props;
   }
 
   .claims__tab[aria-selected='true'] .claims__tab-title,
-  .claims__tab[aria-selected='true'] .claims__tab-result {
+  .claims__tab[aria-selected='true'] .claims__tab-belief {
     color: var(--accent);
   }
 
@@ -331,7 +334,7 @@ const { t } = Astro.props;
     outline-offset: -3px;
   }
 
-  /* 面向名稱已在左邊清單上；右邊是「看法 → 實績 → 證據」，實績當標題，簡報時視線先落在這裡 */
+  /* 面向名稱與信念已在左邊清單上；右邊是「信念 → 實績 → 證據」，保留信念讓理由緊接著實績，實績當標題，簡報時視線先落在這裡 */
   .is-worklist .claim__title {
     display: none;
   }
