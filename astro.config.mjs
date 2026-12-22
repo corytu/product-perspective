@@ -37,7 +37,8 @@ export default defineConfig({
       cssVariable: '--font-latin',
       weights: ['400 700'],
       subsets: ['latin'],
-      fallbacks: ['system-ui', 'sans-serif'],
+      // 不設備援字型：CSS 裡它排在 --font-sans 前面，若帶有 system-ui、sans-serif，中文會先套用系統字型而不是 Noto Sans TC
+      fallbacks: [],
     },
   ],
 });
