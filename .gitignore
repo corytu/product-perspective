@@ -4,6 +4,9 @@
 # Claude Code
 .claude/
 
+# Offline copy (npm run build:offline)
+/offline/
+
 # Local assets
 local-assets/
 

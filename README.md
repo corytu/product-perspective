@@ -33,7 +33,8 @@
 ├── .devcontainer/           # Dev Container 設定（容器建立時自動 npm ci）
 ├── public/                  # 原樣輸出的靜態檔：favicon.svg、og.jpg、robots.txt
 ├── scripts/
-│   └── generate-og.mjs      # 產生分享預覽圖 public/og.jpg
+│   ├── generate-og.mjs      # 產生分享預覽圖 public/og.jpg
+│   └── make-offline.mjs     # 把 dist/ 轉成可離線開啟的 offline/
 ├── src/
 │   ├── assets/              # 由 Astro 處理的圖片（形象照）
 │   ├── components/          # Hero、Success、WorkingStyle、SiteFooter
@@ -57,10 +58,23 @@
 3. 在宿主機瀏覽器開啟 <http://localhost:4321>。
 4. 其他指令：
    - `npm run build`：輸出靜態網站到 `dist/`
+   - `npm run build:offline`：建置後另外輸出離線版到 `offline/`（見〈[離線瀏覽](#離線瀏覽)〉）
    - `npm run preview`：預覽建置結果
    - `npm run deploy`：建置後用 Wrangler 部署到 Cloudflare（需先 `npx wrangler login`）
 5. 履歷內容只要改 `src/content/resume.md`；首頁文案在 `src/i18n/zh-TW.json`。
 6. 分享預覽圖 `public/og.jpg` 由 `scripts/generate-og.mjs` 產生，改了照片、名字或第一行 headline 才需要重跑（用法見腳本開頭註解）。
+
+## 離線瀏覽
+
+沒有網路時（例如面試現場），可以用離線版展示網站，不需要伺服器或 Node.js：
+
+1. 事先在有網路的地方執行 `npm run build:offline`（建置時要下載字型）。離線版不會自動更新，改過網站內容後要重新執行。
+2. 雙擊 `offline/index.html`，用瀏覽器開啟。要放到別台電腦時，請複製整個 `offline/` 資料夾，不要只複製 HTML 檔。
+3. 出門前先關掉 Wi-Fi 開一次，確認首頁與履歷都正常。
+
+LinkedIn、論文等外部連結仍需要網路。
+
+如果有內容無法離線使用（例如字型沒下載到、新增的頁面還沒支援），指令會列出原因並中止，`offline/` 維持上一次的版本。新增頁面時，要在 `scripts/make-offline.mjs` 補上該頁的網址轉換。
 
 ## Fork 指南
 
