@@ -31,7 +31,7 @@
 ```text
 .
 ├── .devcontainer/           # Dev Container 設定（容器建立時自動 npm ci）
-├── public/                  # 原樣輸出的靜態檔：favicon.svg、og.jpg、robots.txt
+├── public/                  # 原樣輸出的靜態檔：favicon.svg、og.jpg、robots.txt、licenses/（字型授權）
 ├── scripts/
 │   ├── generate-og.mjs      # 產生分享預覽圖 public/og.jpg
 │   └── make-offline.mjs     # 把 dist/ 轉成可離線開啟的 offline/
@@ -92,11 +92,13 @@ LinkedIn、論文等外部連結仍需要網路。
   - `src/assets/portrait-cropped.webp`（形象照）
   - `public/og.jpg`（用 `scripts/generate-og.mjs` 重新產生，需以 `FONT_DIR` 提供字型）
   - `public/favicon.svg`
+- [ ] 字型：若在 `astro.config.mjs` 換字型，`public/licenses/` 的授權檔也要一併替換
 - [ ] `CONTRIBUTING.md`：改成自己的 commit / PR 慣例（`CLAUDE.md` 會匯入它）
 
 ## 授權
 
 - **程式碼**以 [MIT 授權](LICENSE.txt)釋出，可自由使用、修改與散布。
+- **字型不適用 MIT 授權**，依 SIL Open Font License 1.1 授權：[Noto Sans TC](public/licenses/OFL-NotoSansTC.txt)、[Atkinson Hyperlegible Next](public/licenses/OFL-AtkinsonHyperlegibleNext.txt)。授權檔會隨網站與離線版一起發布。
 - **個人內容不在 MIT 授權範圍內，保留所有權利**，包含履歷（`src/content/resume.md`）、形象照（`src/assets/portrait-cropped.webp`）、分享預覽圖（`public/og.jpg`）與首頁文案（`src/i18n/zh-TW.json`）。fork 時請替換成自己的內容。
 
 ## 貢獻
