@@ -96,10 +96,14 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
     color: var(--text-muted);
   }
 
+  /*
+   * 連結、設定名稱與選單都對齊基線，不用置中：選單的行高由瀏覽器決定，
+   * 中文會因 Noto Sans TC 的字身較高而比旁邊的文字低約 2px。
+   */
   .site-footer__inner {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: baseline;
     justify-content: space-between;
     gap: 16px 32px;
   }
@@ -123,13 +127,13 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
   .site-footer__settings {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: baseline;
     gap: 8px 28px;
   }
 
   .site-footer__theme:not([hidden]) {
     display: inline-flex;
-    align-items: center;
+    align-items: baseline;
     gap: 10px;
   }
 
@@ -141,8 +145,14 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
     background: var(--surface);
     color: var(--text);
     font: inherit;
-    font-size: 1rem; /* 小於 16px 時，iOS 會在聚焦時放大頁面 */
     cursor: pointer;
+  }
+
+  /* 觸控裝置：選單小於 16px 時，iOS 會在聚焦時放大頁面 */
+  @media (pointer: coarse) {
+    .site-footer__theme select {
+      font-size: 1rem;
+    }
   }
 
   .site-footer__theme select:hover {
