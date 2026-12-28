@@ -35,6 +35,22 @@ const ogLocale = ogLocales[lang] ?? lang.replace('-', '_');
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#efefeb" />
+    {/* 在畫面繪製前套用頁尾選過的外觀，避免先閃一下系統的配色；pageshow 處理按「上一頁」回到快取頁面的情況 */}
+    <script is:inline>
+      (() => {
+        const applyTheme = () => {
+          try {
+            const theme = localStorage.getItem('theme');
+            if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+            else delete document.documentElement.dataset.theme;
+          } catch {
+            // 瀏覽器封鎖儲存空間時，維持目前的外觀
+          }
+        };
+        applyTheme();
+        window.addEventListener('pageshow', (e) => e.persisted && applyTheme());
+      })();
+    </script>
 
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Yu-Zhen Tu" />

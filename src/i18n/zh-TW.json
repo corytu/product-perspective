@@ -102,6 +102,12 @@
         "href": "https://github.com/corytu/product-perspective"
       }
     },
+    "theme": {
+      "label": "外觀",
+      "system": "跟隨系統",
+      "light": "淺色",
+      "dark": "深色"
+    },
     "copyright": "© {year} Yu-Zhen Tu"
   }
 }

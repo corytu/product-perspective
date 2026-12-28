@@ -14,15 +14,15 @@
   --navy: #1a1f31;
   --olive: #353025;
 
-  /* 主題變數（深色模式會覆寫） */
-  --bg: var(--wall);
-  --surface: #f8f8f5;
-  --text: var(--charcoal);
-  --text-muted: #55555c;
-  --accent: var(--navy);
-  --accent-2: #5a533f;
-  --border: #d9d8d2;
-  --focus: var(--navy);
+  /* 主題變數：light-dark(淺色, 深色)，依 color-scheme 取值 */
+  --bg: light-dark(var(--wall), #17181b);
+  --surface: light-dark(#f8f8f5, #222327);
+  --text: light-dark(var(--charcoal), #ecece7);
+  --text-muted: light-dark(#55555c, #b3b3ad);
+  --accent: light-dark(var(--navy), #a9b6da);
+  --accent-2: light-dark(#5a533f, #b9b195);
+  --border: light-dark(#d9d8d2, #34353a);
+  --focus: light-dark(var(--navy), #c9d3ef);
 
   --content-width: 1180px;
   --gutter: clamp(20px, 5vw, 56px);
@@ -30,17 +30,16 @@
   color-scheme: light dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #17181b;
-    --surface: #222327;
-    --text: #ecece7;
-    --text-muted: #b3b3ad;
-    --accent: #a9b6da;
-    --accent-2: #b9b195;
-    --border: #34353a;
-    --focus: #c9d3ef;
-  }
+/*
+ * 頁尾「外觀」選了淺色或深色時，覆寫系統設定（data-theme 由 Base.astro 與 SiteFooter.astro 設定）。
+ * 這裡只改 color-scheme、不重設顏色，履歷的列印配色（:root）才不會被蓋掉。
+ */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
 }
 
 *,

@@ -13,6 +13,13 @@ export default defineConfig({
     format: 'file',
   },
   integrations: [sitemap()],
+  vite: {
+    build: {
+      // Astro 預設不會為舊瀏覽器轉換 CSS。指定目標後，global.css 的 light-dark()（2024 年才普及）
+      // 會自動轉成較舊的瀏覽器也支援的寫法；版本取自 Vite 的 baseline-widely-available。
+      cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'],
+    },
+  },
   i18n: {
     defaultLocale: 'zh-TW',
     locales: ['zh-TW', 'en'],

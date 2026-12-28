@@ -20,7 +20,7 @@
 | 框架 | Astro 7，純靜態輸出（`output: 'static'`）。`build.format: 'file'` 搭配 `trailingSlash: 'never'`，讓 `dist/resume.html` 以 `/resume` 提供 | `astro.config.mjs` |
 | 內容 | 履歷是 Markdown，建置時由 `resume-html.ts` 加工（抽出名字、外部連結開新分頁、日期區間、職位區塊）；首頁文案是 JSON | `src/content/resume.md`、`src/lib/resume-html.ts`、`src/i18n/zh-TW.json` |
 | 多語系 | Astro i18n 路由：預設 `zh-TW`（無網址前綴），已保留 `en`，但目前只有 `zh-TW` 字典 | `astro.config.mjs`、`src/i18n/index.ts` |
-| 樣式與元件 | 原生 CSS，沒有 CSS 框架；`.astro` 元件組成頁面 | `src/styles/global.css`、`src/components/` |
+| 樣式與元件 | 原生 CSS，沒有 CSS 框架；`.astro` 元件組成頁面；深淺色預設跟隨系統，可在頁尾「外觀」切換（存在瀏覽器的 `localStorage`） | `src/styles/global.css`、`src/components/` |
 | 字型 | Astro 字型 API，建置時從 Google Fonts 下載並自架（Noto Sans TC、Atkinson Hyperlegible Next） | `astro.config.mjs` |
 | SEO 與分享 | `@astrojs/sitemap`、canonical、Open Graph / Twitter card、`robots.txt`、分享預覽圖 | `src/layouts/Base.astro`、`public/` |
 | 部署 | Cloudflare Workers 靜態資源（Wrangler 上傳 `dist/`），不需要 Worker 程式或 adapter | `wrangler.jsonc` |
