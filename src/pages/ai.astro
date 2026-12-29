@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import LanguageLink from '../components/LanguageLink.astro';
 import { getStrings } from '../i18n';
 
 const strings = getStrings(Astro.currentLocale);
@@ -15,6 +16,7 @@ const footer = { ...strings.footer, links: { home: t.home, ...links } };
 ---
 
 <Base title={t.meta.title} description={t.meta.description} translated>
+  <LanguageLink corner />
   <main class="ai">
     <div class="container ai__inner">
       <h1>{t.title}</h1>
@@ -34,7 +36,9 @@ const footer = { ...strings.footer, links: { home: t.home, ...links } };
       }
     </div>
   </main>
-  <SiteFooter t={footer} />
+  <SiteFooter t={footer}>
+    <LanguageLink slot="settings" />
+  </SiteFooter>
 </Base>
 
 <style>
