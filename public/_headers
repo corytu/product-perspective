@@ -1,0 +1,6 @@
+# Cloudflare 預設的 text/plain 沒有 charset，瀏覽器可能把中文顯示成亂碼
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8
