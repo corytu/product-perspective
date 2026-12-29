@@ -50,7 +50,7 @@ async function convert(file) {
 
   // 站內網址改成相對路徑
   return html
-    .replace(/href="\/resume(#[^"]*)?"/g, 'href="resume.html$1"')
+    .replace(/href="\/(resume|ai)(#[^"]*)?"/g, 'href="$1.html$2"')
     .replace(/href="\/(#[^"]*)?"/g, 'href="index.html$1"')
     .replace(/(["'(\s,])\/(_astro\/|favicon\.svg)/g, '$1./$2');
 }
