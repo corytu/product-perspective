@@ -27,7 +27,7 @@ Product manager with 7+ years **leading complex technology products** from early
 **Go-to-Market Strategy & Commercial Expansion**
 - Developed go-to-market and pricing strategies for VeriSee integration solutions, supporting regional expansion and partner enablement initiatives.
 - [Represented Acer Medical at international healthcare and technology conferences](https://www.ctee.com.tw/news/20240521701145-431205), establishing distributor and customer opportunities across Southeast Asian markets.
-- Led the launch of VeriSee AMD, achieving deployment across 10+ clinics and health screening centers within six months and enabling new ophthalmic screening service adoption.
+- Led the launch of VeriSee AMD, achieving deployment across 10+ optometry clinics and health screening centers within six months and enabling new ophthalmic screening service adoption.
 
 **Product Operations & Process Standardization**
 - Designed and launched the Acer Medical Management Platform to streamline software licensing, distributor management, and customer operation workflows across multiple markets.
