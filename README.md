@@ -1,10 +1,11 @@
 # product-perspective
 
-涂玉臻（Yu-Zhen Tu）的個人網站：產品經理的自我介紹與履歷。以 Astro 建置的純靜態網站，部署在 Cloudflare Workers。
+涂玉臻（Yu-Zhen Tu）的個人網站：產品經理的自我介紹與履歷。以 Astro 建置的靜態網站，加上一個讓 AI 工具查詢經歷的唯讀 MCP 伺服器，部署在 Cloudflare Workers。
 
 - 線上網址：<https://product-perspective.yuzhentu.workers.dev>
 - 頁面：首頁 `/`、履歷 `/resume`
 - 給 AI 讀的文字檔：精簡版 `/llms.txt`、完整知識庫 `/llms-full.txt`
+- MCP 伺服器：`/mcp`（見〈[用 AI 工具連線](#用-ai-工具連線)〉）
 - 歡迎 fork 這個網站架構改成自己的，請先看〈[Fork 指南](#fork-指南)〉與〈[授權](#授權)〉。
 
 > [!NOTE]
@@ -21,11 +22,12 @@
 | 框架 | Astro 7，純靜態輸出（`output: 'static'`）。`build.format: 'file'` 搭配 `trailingSlash: 'never'`，讓 `dist/resume.html` 以 `/resume` 提供 | `astro.config.mjs` |
 | 內容 | 履歷是 Markdown，建置時由 `resume-html.ts` 加工（抽出名字、外部連結開新分頁、日期區間、職位區塊）；首頁文案是 JSON | `src/content/resume.md`、`src/lib/resume-html.ts`、`src/i18n/zh-TW.json` |
 | 給 AI 的資料 | 公開知識庫是一份 JSON，建置時由靜態端點產生 `/llms.txt`（格式依 [llmstxt.org](https://llmstxt.org)）與 `/llms-full.txt`；`_headers` 為兩者加上 UTF-8 charset | `src/data/`、`src/lib/llms-text.ts`、`src/pages/llms*.txt.ts`、`public/_headers` |
+| MCP 伺服器 | Cloudflare Worker 只處理 `/mcp`，用官方的 [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk)（Streamable HTTP、無狀態、唯讀、不需登入），資料和文字檔同一份；工具參數用 `zod` 定義 | `src/worker.ts`、`src/mcp/server.ts` |
 | 多語系 | Astro i18n 路由：預設 `zh-TW`（無網址前綴），已保留 `en`，但目前只有 `zh-TW` 字典 | `astro.config.mjs`、`src/i18n/index.ts` |
 | 樣式與元件 | 原生 CSS，沒有 CSS 框架；`.astro` 元件組成頁面；深淺色預設跟隨系統，可在頁尾「外觀」切換（存在瀏覽器的 `localStorage`） | `src/styles/global.css`、`src/components/` |
 | 字型 | Astro 字型 API，建置時從 Google Fonts 下載並自架（Noto Sans TC、Atkinson Hyperlegible Next） | `astro.config.mjs` |
 | SEO 與分享 | `@astrojs/sitemap`、canonical、Open Graph / Twitter card、`robots.txt`、分享預覽圖 | `src/layouts/Base.astro`、`public/` |
-| 部署 | Cloudflare Workers 靜態資源（Wrangler 上傳 `dist/`），不需要 Worker 程式或 adapter | `wrangler.jsonc` |
+| 部署 | Cloudflare Workers：Wrangler 上傳 `dist/` 的靜態檔案與 Worker 程式。有對應檔案的請求直接回傳檔案，不經過 Worker；不需要 Astro adapter | `wrangler.jsonc` |
 | 開發環境 | Dev Container（Node.js 映像，內建 Claude Code 與 GitHub CLI） | `.devcontainer/` |
 
 ## Repository 內容
@@ -48,10 +50,12 @@
 │   ├── lib/
 │   │   ├── llms-text.ts     # 把知識庫轉成 llms.txt、llms-full.txt 的內容
 │   │   └── resume-html.ts   # 履歷 HTML 的建置時加工
+│   ├── mcp/server.ts        # MCP 伺服器的工具與使用說明
 │   ├── pages/               # index.astro（首頁）、resume.astro（履歷）、llms.txt.ts、llms-full.txt.ts
-│   └── styles/global.css
+│   ├── styles/global.css
+│   └── worker.ts            # Cloudflare Worker 進入點，只處理 /mcp
 ├── astro.config.mjs         # Astro 設定（site、i18n、字型、sitemap）
-├── wrangler.jsonc           # Cloudflare Workers 靜態資源設定
+├── wrangler.jsonc           # Cloudflare Workers 設定（Worker、靜態資源、記錄）
 ├── CLAUDE.md                # Claude Code 的專案指示（匯入 CONTRIBUTING.md）
 ├── CONTRIBUTING.md          # commit 與 PR 慣例
 └── LICENSE.txt              # MIT 授權（僅涵蓋程式碼，見〈授權〉）
@@ -66,10 +70,23 @@
    - `npm run build`：輸出靜態網站到 `dist/`
    - `npm run build:offline`：建置後另外輸出離線版到 `offline/`（見〈[離線瀏覽](#離線瀏覽)〉）
    - `npm run check:knowledge`：檢查公開知識庫的 id、參照與網址
-   - `npm run preview`：預覽建置結果
+   - `npm run preview`：預覽建置結果（只有靜態網站，不含 `/mcp`）
+   - `npm run dev:worker`：建置後在本機啟動 Worker，網站在 <http://localhost:8787>，MCP 端點在 `http://localhost:8787/mcp`
    - `npm run deploy`：建置後用 Wrangler 部署到 Cloudflare（需先 `npx wrangler login`）
 5. 履歷內容只要改 `src/content/resume.md`；首頁文案在 `src/i18n/zh-TW.json`；給 AI 的知識庫只改 `src/data/knowledge.json`（內容有變時一併更新 `meta.lastUpdated`），改完執行 `npm run check:knowledge`。三者各自獨立，同一件事有變動時要分別更新。
 6. 分享預覽圖 `public/og.jpg` 由 `scripts/generate-og.mjs` 產生，改了照片、名字或第一行 headline 才需要重跑（用法見腳本開頭註解）。
+
+## 用 AI 工具連線
+
+`/mcp` 讓支援 MCP 的 AI 工具查詢公開知識庫，網址是 `https://product-perspective.yuzhentu.workers.dev/mcp`，不需要登入。
+
+- **Claude**：在設定的連接器頁面新增自訂連接器，貼上網址。
+- **Claude Code**：執行 `claude mcp add --transport http yu-zhen-tu https://product-perspective.yuzhentu.workers.dev/mcp`。
+- **其他工具**：選擇 Streamable HTTP，貼上網址。
+
+要逐一測試工具，可執行 `npx @modelcontextprotocol/inspector`。
+
+每次呼叫工具會在 Cloudflare 的 Workers Logs 記錄工具名稱與時間，不記錄查詢內容；Cloudflare 另外會記錄請求的來源資訊（例如標頭）。
 
 ## 離線瀏覽
 
@@ -93,6 +110,7 @@ LinkedIn、論文等外部連結仍需要網路。
 - [ ] `src/i18n/zh-TW.json`：全部文案、LinkedIn / GitHub 連結、版權列
 - [ ] `src/content/resume.md`：換成自己的履歷
 - [ ] `src/data/knowledge.json`：換成自己的公開知識庫（內容會原樣公開；`dimensions` 要和 `zh-TW.json` 的卡片一致）
+- [ ] README 裡的 MCP 網址與連線名稱（`yu-zhen-tu`），以及 `src/lib/llms-text.ts` 裡的連線名稱
 - [ ] 寫死在程式裡的個人資訊（不在 `zh-TW.json`）：
   - `src/pages/resume.astro`：LinkedIn 與原始碼連結、版權
   - `src/layouts/Base.astro`：`og:site_name`、`ogImageAlt`

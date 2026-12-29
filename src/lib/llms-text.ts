@@ -96,6 +96,7 @@ export function llmsText(site: URL): string {
       '## 連結',
       bullets([
         `[完整知識庫](${url('/llms-full.txt')}): 成果、案例、工作方式、想找的職位與經驗邊界的全文`,
+        `[MCP 伺服器](${url('/mcp')}): 給支援 MCP 的 AI 工具查詢同一份知識庫，唯讀、不需要登入。Claude 可新增為自訂連接器；Claude Code 執行 \`claude mcp add --transport http yu-zhen-tu ${url('/mcp')}\``,
         `[英文履歷](${url('/resume')})`,
         `[LinkedIn](${linkedin})`,
       ]),
