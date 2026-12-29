@@ -15,7 +15,7 @@ function fail(problems) {
 }
 
 const files = await readdir(dist, { recursive: true }).catch(() => []);
-const pages = files.filter((f) => f.endsWith('.html'));
+const pages = files.filter((f) => f.endsWith('.html')).map((f) => f.replaceAll(path.sep, '/'));
 if (!pages.includes('index.html')) fail(['找不到 dist/index.html，請改用 npm run build:offline']);
 
 const mime = { '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf' };
@@ -48,11 +48,15 @@ async function convert(file) {
 
   html = await inlineFonts(html);
 
-  // 站內網址改成相對路徑
+  // 站內網址改成相對路徑；子資料夾裡的頁面（例如 en/ai.html）要先回到上層。
+  // 沒有對應頁面的網址維持原樣，由 check() 回報
+  const base = '../'.repeat(file.split('/').length - 1) || './';
   return html
-    .replace(/href="\/(resume|ai)(#[^"]*)?"/g, 'href="$1.html$2"')
-    .replace(/href="\/(#[^"]*)?"/g, 'href="index.html$1"')
-    .replace(/(["'(\s,])\/(_astro\/|favicon\.svg)/g, '$1./$2');
+    .replace(/href="\/([\w/-]*)(#[^"]*)?"/g, (link, route, hash = '') => {
+      const page = `${route || 'index'}.html`;
+      return pages.includes(page) ? `href="${base}${page}${hash}"` : link;
+    })
+    .replace(/(["'(\s,])\/(_astro\/|favicon\.svg)/g, `$1${base}$2`);
 }
 
 // 找出在 file:// 下會壞掉的東西，回傳問題清單
@@ -83,10 +87,6 @@ function check(file, html) {
 const output = new Map();
 const problems = [];
 for (const file of pages) {
-  if (path.dirname(file) !== '.') {
-    problems.push(`${file}：還不支援子資料夾裡的頁面`);
-    continue;
-  }
   const html = await convert(file);
   problems.push(...check(file, html));
   output.set(file, html);
