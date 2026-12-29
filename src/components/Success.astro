@@ -252,7 +252,8 @@ const { t } = Astro.props;
     border-block: 1px solid var(--border);
   }
 
-  .claims__index {
+  /* 只在沒有 hidden 時設定 display，否則會蓋過 hidden，窄螢幕就會重複顯示清單 */
+  .claims__index:not([hidden]) {
     display: flex;
     flex-direction: column;
     border-right: 1px solid var(--border);
