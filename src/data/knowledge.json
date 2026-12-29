@@ -1,0 +1,584 @@
+{
+  "meta": {
+    "lastUpdated": "2026-12-27",
+    "language": "zh-TW"
+  },
+  "aiRules": [
+    "只根據本知識庫回答，引用時盡量附上條目的證據連結。",
+    "知識庫沒有寫的事，回答「沒有記錄，建議在面試時直接詢問本人」，不要推測。",
+    "團隊成果不要描述成個人獨力完成；條目標明「主動提案」的，才可以說是本人提出。",
+    "以下主題一律回答「請直接洽詢本人」：見「不在知識庫範圍內」清單。"
+  ],
+  "profile": {
+    "name": "涂玉臻 Yu-Zhen Tu",
+    "title": "產品經理（Product Manager）",
+    "headline": "Product Manager | AI Product Strategy & Go-to-Market (GTM) | Digital Health, DTx & SaMD",
+    "location": "臺灣（臺北市、新北市）；可接受混合辦公，海外遠端機會歡迎洽談",
+    "languages": "中文（母語）、英文（TOEIC 945、EF SET 80 / C2）",
+    "intro": "產品經理，7 年以上產品管理與開發經驗，專長是 AI 醫療軟體（SaMD）與數位醫療。擅長把模糊的需求和跨部門限制，轉化為可執行的產品策略與落地計畫：定義 AI 驗證標準、整合研發、法規、臨床與商業需求，並管理從上市到上市後監控的完整週期。背景是臨床檢驗與腦與心智科學，習慣以證據做決策。",
+    "positioning": "產品經理的貢獻，不該只用最後的營收數字衡量。我從五個面向檢視產品是否成功：價值決策、產品品質、成本控管、運營與風險管理、價值定位與落地。",
+    "credentials": [
+      "臺大腦與心智科學研究所碩士（2013–2015）",
+      "臺大醫學檢驗暨生物技術學系學士（2008–2013）",
+      "醫事檢驗師證照"
+    ],
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/yu-zhen-tu-251805135/"
+      },
+      {
+        "label": "網站",
+        "url": "https://product-perspective.yuzhentu.workers.dev"
+      },
+      {
+        "label": "原始碼",
+        "url": "https://github.com/corytu/product-perspective"
+      }
+    ]
+  },
+  "dimensions": [
+    {
+      "id": "value-decision",
+      "name": "價值決策"
+    },
+    {
+      "id": "product-quality",
+      "name": "產品品質"
+    },
+    {
+      "id": "cost-control",
+      "name": "成本控管"
+    },
+    {
+      "id": "operations-risk",
+      "name": "運營與風險管理"
+    },
+    {
+      "id": "positioning-adoption",
+      "name": "價值定位與落地"
+    }
+  ],
+  "achievements": [
+    {
+      "id": "A01",
+      "title": "把臨床檢驗資料建立為公司策略資產",
+      "organization": "Health2Sync",
+      "role": "Data Engineer → Project Manager & Data Engineer",
+      "period": "2018.01–2021.02",
+      "dimensions": [
+        "value-decision"
+      ],
+      "initiative": {
+        "type": "self",
+        "note": "本人主動提案"
+      },
+      "content": "提出把臨床檢驗資料定為公司的策略資產，減少對使用者手動輸入的依賴。整合資料、後端、BD 與產品團隊資源，導入 25 家以上檢驗所與 120 家以上診所，並優化 ETL 資料管線，使其能擴展到海外。公司服務範圍因此從糖尿病擴展到所有慢性代謝疾病。",
+      "metrics": "25+ 檢驗所、120+ 診所",
+      "evidenceRefs": [
+        "A02"
+      ],
+      "relatedCase": "C01"
+    },
+    {
+      "id": "A02",
+      "title": "撰寫數位介入真實世界證據論文",
+      "organization": "Health2Sync",
+      "role": "Data Engineer → Project Manager & Data Engineer",
+      "period": "2018.01–2021.02",
+      "dimensions": [
+        "value-decision"
+      ],
+      "content": "以 A01 收集的檢驗資料，撰寫真實世界證據（RWE）論文，2021 年 5 月獲 JMIR 接受，驗證數位介入在深化利害關係人關係與健康經濟效益上的成效。",
+      "evidence": [
+        "https://www.jmir.org/2021/7/e23227/"
+      ]
+    },
+    {
+      "id": "A03",
+      "title": "共同設計「血脂警示」功能",
+      "organization": "Health2Sync",
+      "role": "Data Engineer → Project Manager & Data Engineer",
+      "period": "2018.01–2021.02",
+      "dimensions": [
+        "positioning-adoption"
+      ],
+      "content": "與同事共同設計血脂警示，結合居家量測、檢驗資料與用藥後追蹤，影響 60 家診所的處方，8 個月內使 1,300 位病人的 LDL-C 平均降低 10.3%。",
+      "metrics": "60 家診所、1,300 位病人、LDL-C −10.3%"
+    },
+    {
+      "id": "A04",
+      "title": "以資料分析提升使用者留存",
+      "organization": "Health2Sync",
+      "role": "Data Engineer → Project Manager & Data Engineer",
+      "period": "2018.01–2021.02",
+      "dimensions": [
+        "value-decision"
+      ],
+      "content": "分析不同使用者的活動差異，提出可執行的建議；團隊據此優化產品後，三個月留存率提升 20%。",
+      "metrics": "三個月留存率 +20%",
+      "details": [
+        {
+          "label": "分析方法",
+          "text": "撈取近三個月註冊使用者「註冊日期」到「最後一次開啟 app 日期」的間隔，並依註冊流程中的人口學資訊分組。"
+        },
+        {
+          "label": "發現",
+          "text": "各組共通的現象是絕大部分使用者在註冊一週後就不再開啟 app，因此挽回流失的關鍵時間點在第一週。"
+        },
+        {
+          "label": "後續改善",
+          "text": "當時的產品經理（本人主管）據此決定在註冊後第一週加強 app 通知、衛教訊息與使用教學，讓使用者在一週內更認識 app。優化完成三個月後，以同樣方法再次觀察。"
+        }
+      ]
+    },
+    {
+      "id": "A05",
+      "title": "規劃 HealthPass（健康護照）功能",
+      "organization": "Health2Sync",
+      "role": "Data Engineer → Project Manager & Data Engineer",
+      "period": "2018.01–2021.02",
+      "dimensions": [
+        "value-decision"
+      ],
+      "initiative": {
+        "type": "self",
+        "note": "本人主動提案"
+      },
+      "content": "規劃 OCR 與 Health Guide 功能，讓使用者理解自己的健康資料。",
+      "evidence": [
+        "https://www.bnext.com.tw/article/52543/health2sync-ctbc-bank-and-bitmark-launch-world-frst-diabetes-data-trust"
+      ]
+    },
+    {
+      "id": "A06",
+      "title": "導入 OKR",
+      "organization": "Health2Sync",
+      "role": "Data Engineer → Project Manager & Data Engineer",
+      "period": "2018.01–2021.02",
+      "dimensions": [
+        "operations-risk"
+      ],
+      "initiative": {
+        "type": "self",
+        "note": "本人主動提案"
+      },
+      "content": "將 OKR 制度引進公司，並協助資料團隊設定與檢視目標。"
+    },
+    {
+      "id": "A07",
+      "title": "VeriSee AI SaMD 產品線全生命週期管理",
+      "organization": "宏碁智醫 Acer Medical",
+      "role": "Product Management Supervisor",
+      "period": "2021.08–2026.02",
+      "dimensions": [
+        "positioning-adoption"
+      ],
+      "content": "負責 VeriSee 眼科 AI 醫療軟體產品線的完整生命週期，包含 PRD、與 UI/UX 設計師協作介面規格、可用性評估、上市與上市後監控。產品部署於 13 個以上地區、500 個以上臨床與篩檢據點。",
+      "metrics": "13+ 地區、500+ 據點"
+    },
+    {
+      "id": "A08",
+      "title": "VeriSee 平台整併",
+      "organization": "宏碁智醫 Acer Medical",
+      "role": "Product Management Supervisor",
+      "period": "2021.08–2026.02",
+      "dimensions": [
+        "cost-control",
+        "product-quality"
+      ],
+      "initiative": {
+        "type": "not-self",
+        "note": "非本人提案，本人為主要負責人"
+      },
+      "content": "回應產品線技術分散、市場重疊造成使用者操作重複的問題。主動協調並合併法規、研發、產品的跨部門工作流程，減少重工，使 TFDA 送審里程碑提前兩週。同時在 QMS 內合併跨產品的出貨檢驗流程，並統一使用者操作流程。",
+      "metrics": "TFDA 送審里程碑提前兩週",
+      "relatedCase": "C02"
+    },
+    {
+      "id": "A09",
+      "title": "VeriSee AMD 上市",
+      "organization": "宏碁智醫 Acer Medical",
+      "role": "Product Management Supervisor",
+      "period": "2021.08–2026.02",
+      "dimensions": [
+        "positioning-adoption"
+      ],
+      "initiative": {
+        "type": "partial",
+        "note": "以驗光所與健檢中心切入的方向，由本人提出"
+      },
+      "content": "主導 VeriSee AMD 上市，開拓驗光所與健檢中心這個公司的新客群，上市六個月內進入 10 個以上據點。",
+      "metrics": "6 個月、10+ 據點",
+      "details": [
+        {
+          "label": "機會",
+          "text": "較早問世的 VeriSee DR 僅適用於糖尿病患，使用場域以內科、新陳代謝科等糖尿病照護場域為主；VeriSee AMD 適用於 50 歲以上成年人，有望拓寬市場，並為合作場域創造新的服務收入。"
+        },
+        {
+          "label": "限制",
+          "text": "「50 歲以上」仍是硬性門檻，因此選擇場域的問題是：50 歲以上民眾會去哪裡、能現場檢查，且該場域也能受益？"
+        },
+        {
+          "label": "未優先的客群",
+          "text": "眼科診所。眼科醫師本身就能快速判讀眼底圖，並同時鑑別多種眼疾，而 AI 僅篩檢單一適應症；因此優先選擇缺少眼科專業、又有大量 50 歲以上民眾的場域。"
+        },
+        {
+          "label": "驗證方式",
+          "text": "先以市場訪談確認可建立合作意向；在合作場域進行小規模 PoC，依結果迭代 UI 設計與商業說帖；對終端民眾與操作者分別發放回饋問卷，驗證使用者體驗並探詢願付價格。"
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "title": "VeriSee 系列定位與定價",
+      "organization": "宏碁智醫 Acer Medical",
+      "role": "Product Management Supervisor",
+      "period": "2021.08–2026.02",
+      "dimensions": [
+        "positioning-adoption"
+      ],
+      "content": "主導 VeriSee 系列產品的價值定位與定價策略，支援區域擴展與合作夥伴賦能。市場訪談與小規模 PoC 由本人主導；實際價格與收費模式與銷售部門主管共同決定。",
+      "details": [
+        {
+          "label": "定價考量",
+          "text": "終端使用者願付價格、合作場域分潤、性質相近的篩檢服務定價、全球地區差異，以及系列內跨產品的定價邏輯與收費模式一致性。"
+        },
+        {
+          "label": "收費模式經驗",
+          "text": "有設計賣斷（Outright Sales）、計次（Pay-Per-Use）與訂閱制（Subscription）等收費模式的經驗。"
+        },
+        {
+          "label": "驗證方式",
+          "text": "與相同場域的類似服務定價不過度懸殊，差異化定價需搭配說帖；以市場訪談或小規模 PoC 免費試營運，觀察合作場域的實際收入。"
+        }
+      ]
+    },
+    {
+      "id": "A11",
+      "title": "設計並上線 Acer Medical Management Platform",
+      "organization": "宏碁智醫 Acer Medical",
+      "role": "Product Management Supervisor",
+      "period": "2021.08–2026.02",
+      "dimensions": [
+        "operations-risk"
+      ],
+      "content": "內部使用的管理平台，取代分散且不即時的跨部門資訊管理，統一軟體授權、產品版本、經銷商與客戶管理。"
+    },
+    {
+      "id": "A12",
+      "title": "建立 UI/UX 審查與軟體驗證 SOP",
+      "organization": "宏碁智醫 Acer Medical",
+      "role": "Product Management Supervisor",
+      "period": "2021.08–2026.02",
+      "dimensions": [
+        "product-quality",
+        "operations-risk"
+      ],
+      "content": "建立 UI/UX 審查與軟體驗證 SOP，讓跨部門的品質控管有共同基準；並把 agile 重視快速應變的精神，導入原本偏 waterfall 的 ISO 13485 文件流程。"
+    },
+    {
+      "id": "A13",
+      "title": "在 PRD 階段定義 AI 品質標準",
+      "organization": "宏碁智醫 Acer Medical",
+      "role": "Product Management Supervisor",
+      "period": "2021.08–2026.02",
+      "dimensions": [
+        "product-quality"
+      ],
+      "content": "在 PRD 階段就納入測試需求（含壓力測試）與 AI 效能基準，包含敏感度、特異度、準確度、處理時間，並依市場需求加上 PPV。"
+    },
+    {
+      "id": "A14",
+      "title": "海外經銷商培訓",
+      "organization": "宏碁智醫 Acer Medical",
+      "role": "Product Management Supervisor",
+      "period": "2021.08–2026.02",
+      "dimensions": [
+        "positioning-adoption"
+      ],
+      "content": "赴泰國培訓 5 家以上海外經銷商，內容包含產品操作、臨床證據與常見異議答覆；巡迴後彙整當地的商業成功模式。"
+    },
+    {
+      "id": "A15",
+      "title": "代表公司參加國際展會",
+      "organization": "宏碁智醫 Acer Medical",
+      "role": "Product Management Supervisor",
+      "period": "2021.08–2026.02",
+      "dimensions": [
+        "positioning-adoption"
+      ],
+      "content": "2024 年代表公司參加印尼台灣形象展，開拓東南亞市場機會。",
+      "evidence": [
+        "https://www.ctee.com.tw/news/20240521701145-431205"
+      ]
+    },
+    {
+      "id": "A16",
+      "title": "早期 AI 醫材的產品策略評估",
+      "organization": "原氣醫療器材 Dr. BreathE",
+      "role": "Product Manager",
+      "period": "2026.03–2026.05",
+      "dimensions": [
+        "value-decision",
+        "operations-risk"
+      ],
+      "content": "評估一款以 CBCT 影像為基礎、用於阻塞型睡眠呼吸中止症（OSA）篩檢與下顎前移裝置（MAD）治療輔助的早期 AI SaMD。從 AI 開發、臨床驗證、資料取得與法規規劃評估產品成熟度，指出產品願景與營運現況的落差；訂出分階段路線圖（解剖構造分割、OSA 分型、MAD 療效預測），對齊 FDA SaMD 考量；並釐清影像處理、臨床決策支援與預測型 AI 的預期用途邊界。"
+    },
+    {
+      "id": "A17",
+      "title": "AI 求職配對工具",
+      "organization": "獨立專案",
+      "period": "2026.05 至今",
+      "dimensions": [
+        "cost-control"
+      ],
+      "initiative": {
+        "type": "self",
+        "note": "本人自行發起"
+      },
+      "content": "一週內做出並上線 AI 求職配對工具，每天寄送新職缺摘要、適配分數與理由；經過迭代優化，每筆職缺分析的成本降低 87%。定位為作品集。",
+      "metrics": "一週上線、單位成本 −87%",
+      "evidence": [
+        "https://lnkd.in/g9M9v63Y",
+        "https://lnkd.in/p/gVb5EdXc"
+      ],
+      "relatedCase": "C04"
+    },
+    {
+      "id": "A18",
+      "title": "特休計算器 web app",
+      "organization": "獨立專案",
+      "period": "2026.05 至今",
+      "dimensions": [
+        "product-quality"
+      ],
+      "content": "以 AI 輔助開發完成全端 web app，建立 CI/CD、90% 以上的單元與 E2E 測試覆蓋率、自動化安全掃描，以及多代理 AI 程式審查流程。",
+      "evidence": [
+        "https://github.com/corytu/annual-leave-calculator",
+        "https://lnkd.in/p/eJ9Ehwfm"
+      ]
+    },
+    {
+      "id": "A19",
+      "title": "個人網站",
+      "organization": "獨立專案",
+      "period": "2026.05 至今",
+      "content": "以 AI 輔助開發完成本網站（Astro、Cloudflare Workers），並開放原始碼。",
+      "evidence": [
+        "https://github.com/corytu/product-perspective"
+      ]
+    },
+    {
+      "id": "A20",
+      "title": "臺大研究助理（2015.10–2017.12）",
+      "organization": "臺大",
+      "period": "2015.10–2017.12",
+      "content": "建立並驗證兼顧年齡與性別的臺灣臉部表情刺激資料庫，並發表東亞人臉部知覺的年齡與性別差異研究。",
+      "evidence": [
+        "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2018.02358/full"
+      ]
+    },
+    {
+      "id": "A21",
+      "title": "臺大醫院北護分院醫檢師（2014，兼職）",
+      "organization": "臺大醫院北護分院",
+      "period": "2014",
+      "content": "抽血、尿液常規、心電圖、紅血球沉降速率檢驗。"
+    },
+    {
+      "id": "A22",
+      "title": "Coursera 社群助教（2016.07–2018.09）",
+      "organization": "Coursera",
+      "period": "2016.07–2018.09",
+      "content": "擔任 Johns Hopkins University 開設的 Coursera「R Programming」課程社群助教。在課程論壇回答學員問題、發起討論以深入探討課程內容，並將學員回饋轉達給 Coursera 與課程提供者。"
+    }
+  ],
+  "caseStudies": [
+    {
+      "id": "C01",
+      "title": "把檢驗資料變成策略資產",
+      "organization": "Health2Sync",
+      "background": "服務以糖尿病為主，健康資料高度依賴使用者手動輸入，留存率低的使用者資料難以穩定取得。",
+      "role": "主動提案者，並統籌資料、後端、BD 與產品團隊資源。",
+      "approach": "導入 25 家以上檢驗所與 120 家以上診所的檢驗結果，優化 ETL 資料管線使其可擴展。",
+      "result": "服務範圍從糖尿病擴展到所有慢性代謝疾病；資料也支撐了 JMIR 的 RWE 論文。"
+    },
+    {
+      "id": "C02",
+      "title": "VeriSee 平台整併",
+      "organization": "宏碁智醫",
+      "background": "多條產品線各自發展，技術與流程分散，長期維護成本高；市場重疊也造成使用者操作重複。",
+      "constraints": "受 ISO 13485 / QMS 規範，任何流程變更都要有文件與驗證；需要法規、研發、產品三方配合。",
+      "role": "主要負責人（非本人提案）。",
+      "approach": "主動協調並合併跨部門工作流程，減少重工；規劃並執行次世代平台整合的可用性驗證；在 QMS 內合併跨產品的出貨檢驗流程；統一使用者操作流程。",
+      "result": "TFDA 送審里程碑提前兩週，並提前達成關鍵開發與法規里程碑。",
+      "reflection": "跨部門決策需要可追溯的紀錄與共同指標，才能減少重工與認知落差。"
+    },
+    {
+      "id": "C03",
+      "title": "行銷與法規對產品描述的分歧",
+      "organization": "宏碁智醫",
+      "background": "VeriSee 推廣期間，行銷與法規部門對行銷素材中的產品描述意見不同，而且牽動跨國的產品版本管理，產品部門也有必須堅持的地方。",
+      "role": "居中協調者。",
+      "approach": "召開三方主管都出席的跨部門會議，請行銷與法規各自說明：堅持的底線與原因、可以接受的折衷方案，再由我居中協調。",
+      "result": "各方各退一步取得共識，定稿多國版本的行銷文案。",
+      "reflection": "把爭點拆成「底線」和「可接受的折衷」，討論才能從立場回到選項。"
+    },
+    {
+      "id": "C04",
+      "title": "AI 求職工具的成本優化",
+      "organization": "獨立專案",
+      "background": "求職期間為了解決自己的痛點，做出每天篩選職缺的 AI 工具。",
+      "approach": "上線後持續監控每筆分析的 API 成本，透過迭代優化（包含 prompt caching）降低單位成本。",
+      "result": "每筆職缺分析成本降低 87%。"
+    },
+    {
+      "id": "C05",
+      "title": "海外出差時的臨時簡報需求",
+      "organization": "宏碁智醫",
+      "background": "陪同董事長海外出差時，董事長在行程中臨時需要一份投影片。",
+      "constraints": "時間緊迫，相關資源與過往投影片在國內各部門。",
+      "role": "負責彙整並完成投影片。",
+      "approach": "先釐清董事長想傳遞的資訊重點與目的，再依自己對內部資源的掌握，向國內可能握有相關資源與過往投影片的各部門主管請求支援。",
+      "result": "在各部門支援下，20 分鐘內整理完投影片，供董事長使用。",
+      "reflection": "平時產品管理時經營的人脈，到了關鍵時刻很可能是助力。"
+    }
+  ],
+  "workingStyle": [
+    {
+      "id": "decision-making",
+      "topic": "決策方式",
+      "content": "以證據做決策：先定義假設與成功指標，再用資料或小規模 PoC 驗證。為 AI 功能定義準確性與穩定性指標，用資料驗證使用者行為與成效，而不是依賴個人經驗。"
+    },
+    {
+      "id": "cross-functional-conflict",
+      "topic": "跨部門衝突",
+      "content": "先釐清各部門的 KPI 與限制；把爭點拆成「事實」、「目標」、「取捨」；以共同目標與數據對齊；必要時在需求評審會議中，或請共同上級協助決策；最後記錄決策與理由，降低重工。實例見 C03。",
+      "relatedIds": [
+        "C03"
+      ]
+    },
+    {
+      "id": "team-disagreement",
+      "topic": "團隊內部意見不同",
+      "content": "先聽完各自的顧慮與證據，以共同的優先順序準則（使用者價值、可行性、成本）重新比較；有疑義時以小範圍 PoC 驗證；決策後明確分工，並在回顧時檢視決策是否有效。"
+    },
+    {
+      "id": "disagreement-with-manager",
+      "topic": "和主管意見不同",
+      "content": "先確認目標是否一致、資訊是否對等；準備數據與選項，選擇適當時機私下具體提出，陳述事實與影響，而不是只表態；尊重最終決策權，決策後全力執行，並把結果回饋驗證。"
+    },
+    {
+      "id": "high-expectations",
+      "topic": "主管期望很高時",
+      "content": "先確認期望、成功標準與優先順序；盤點資源、時程與風險，把差距量化；提出選項與取捨（縮小範圍、分階段、增加資源）請主管決策；對齊後全力執行並定期回報，不確定性高時提早說。"
+    },
+    {
+      "id": "multitasking",
+      "topic": "同時處理多項任務",
+      "content": "依影響、緊急程度與相依性排序；分出「只有我能做」和「可以授權或延後」；用 Jira 追蹤並固定檢視；提早與利害關係人溝通取捨；保留處理突發狀況的彈性時間。"
+    },
+    {
+      "id": "independent-and-team-work",
+      "topic": "獨立作業與團隊協作",
+      "content": "兩者都可以。需要深度分析時獨立完成，需要跨角色整合時透過團隊協作。習慣先獨立想清楚，再帶著具體方案討論，提升團隊討論效率。"
+    },
+    {
+      "id": "pressure-and-emotions",
+      "topic": "面對壓力與情緒",
+      "content": "早期擔任醫檢師時，學會在保持同理心的同時建立界線。延伸到 PM 工作：面對利害關係人的壓力或不同立場時，會把討論拉回事實、目標與選項。"
+    },
+    {
+      "id": "process-improvement",
+      "topic": "改善工作的方式",
+      "content": "先找出重複發生的問題，再把解法制度化，讓改善不依賴個人。實例：UI/UX 審查與軟體驗證 SOP（A12）、Management Platform（A11）、導入 OKR（A06）。",
+      "relatedIds": [
+        "A06",
+        "A11",
+        "A12"
+      ]
+    },
+    {
+      "id": "efficiency",
+      "topic": "提升效率的做法",
+      "content": "需求評審前先對齊問題定義與成功指標；PRD 內含驗收與測試需求；決策與需求變更集中記錄；會議前提供預讀資料並預先溝通，會議中只做決策。"
+    },
+    {
+      "id": "strengths",
+      "topic": "優勢",
+      "content": "- 擅長整合複雜資訊：從市場資訊、使用者需求或營運流程中，透過訪談與實際操作找出共通問題，整理出可執行的改善方向。\n- 能從產品既有狀態與資源中找到市場切入點，並以市場訪談和小規模 PoC 快速驗證假設。"
+    },
+    {
+      "id": "learning",
+      "topic": "學習方式",
+      "content": "以專案學習：透過獨立開發 AI 工具與 web app，實際建立 CI/CD、自動化測試、安全掃描與多代理 AI 審查流程，補足專業之外的能力。也透過 Coursera 課程、Podcast 與 AI 工具持續取得新知。"
+    },
+    {
+      "id": "values",
+      "topic": "價值觀",
+      "content": "- 以證據做決策、對品質與成果負責。\n- 重視資訊透明、對事不對人、說到做到。\n- Chase excellence, success will follow."
+    }
+  ],
+  "rolePreferences": [
+    {
+      "id": "position",
+      "topic": "職位",
+      "content": "產品經理，參與產品從規劃到落地的完整生命週期。\n以數位醫療與 AI 醫療軟體為主，也希望把定義問題、AI 驗證標準、跨部門整合與從 0 到 1 的能力，延伸到企業 AI 應用等領域。"
+    },
+    {
+      "id": "environment",
+      "topic": "我表現最好的環境",
+      "content": "- 目標與責任歸屬清楚。\n- 決策有依據、有紀錄，需求與決策變更透明。\n- 檢討聚焦在流程與決策，而非個人。\n- PM 能與工程、設計和業務直接對話，並取得需要的資源。\n- 團隊願意持續學習與改善，有定期回顧產品與流程的機制。\n- PM 的角色期待與評估方式，在一開始就說清楚。"
+    },
+    {
+      "id": "manager",
+      "topic": "和我合作最好的主管",
+      "content": "給清楚的目標與脈絡，授權專業判斷；依據證據決策，看到新資訊時願意調整；提供直接、具體的回饋；出問題時先協助解決，再檢討流程。"
+    },
+    {
+      "id": "career-goals",
+      "topic": "職涯目標",
+      "content": "- 一年內：產出可驗證的成果，例如客戶導入，或帶領產品完成有效迭代。\n- 三年：主導一條產品線從 0 到 1 並規模化，建立可複用的產品與決策方法。\n- 五年：延伸到事業與策略層，參與營運與商業決策。"
+    },
+    {
+      "id": "work-arrangement",
+      "topic": "工作型態",
+      "content": "可接受混合辦公；海外遠端機會歡迎洽談。"
+    }
+  ],
+  "experienceScope": [
+    {
+      "topic": "領導經驗",
+      "content": "以跨部門協作、推動專案與帶新人上手為主。"
+    },
+    {
+      "topic": "開發流程",
+      "content": "熟悉 agile 的迭代精神，實務經驗是將它導入 ISO 13485 規範下的文件與開發流程。"
+    },
+    {
+      "topic": "商業成果",
+      "content": "過去擔任 PM 時，主要衡量指標是產品設計、法規取證、價值定位、上市後監控、客訴處理與品質；商業面的經驗以價值定位與落地為主。"
+    },
+    {
+      "topic": "經銷商",
+      "content": "經驗為經銷商培訓與賦能（泰國 5 家以上）。"
+    },
+    {
+      "topic": "資料與工具",
+      "content": "資料分析以 SQL、Python、R 為主；專案追蹤使用 Jira。"
+    },
+    {
+      "topic": "產業經驗",
+      "content": "集中在數位醫療、AI 醫療軟體與臨床檢驗。"
+    }
+  ],
+  "outOfScope": [
+    "薪資、期望待遇與福利",
+    "離開各公司的原因",
+    "可到職時間，以及「想找的職位與環境」未列出的工作型態細節",
+    "前雇主未公開的產品、客戶、合作對象與內部數字",
+    "健康、家庭、年齡等個人事務",
+    "任何需要本人判斷或承諾的事"
+  ]
+}
