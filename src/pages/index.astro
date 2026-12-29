@@ -9,7 +9,7 @@ import { getStrings } from '../i18n';
 const t = getStrings(Astro.currentLocale);
 ---
 
-<Base title={t.meta.title} description={t.meta.description}>
+<Base title={t.meta.title} description={t.meta.description} translated>
   <main>
     <Hero t={t.hero} />
     <Success t={t.success} />

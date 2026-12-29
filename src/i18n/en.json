@@ -1,0 +1,145 @@
+{
+  "meta": {
+    "title": "Yu-Zhen Tu 涂玉臻 | Product Manager",
+    "description": "Yu-Zhen Tu is a product manager specializing in digital health, AI medical software (SaMD), product strategy and go-to-market. See how I define product success, and the results behind it."
+  },
+  "hero": {
+    "name": {
+      "primary": "Yu-Zhen Tu",
+      "secondary": "涂玉臻"
+    },
+    "portraitAlt": "Portrait of Yu-Zhen Tu",
+    "headline": [
+      "Product Manager",
+      "AI Product Strategy & Go-to-Market (GTM)",
+      "Digital Health, DTx & SaMD"
+    ],
+    "actions": {
+      "resume": {
+        "label": "View resume",
+        "href": "/resume"
+      },
+      "linkedin": {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/yu-zhen-tu-251805135/"
+      }
+    }
+  },
+  "success": {
+    "title": "How I measure a product manager's success",
+    "intro": "A product manager owns the full product lifecycle, weighing trade-offs and setting direction. I pay particular attention to:",
+    "cards": [
+      {
+        "id": "value-decision",
+        "title": "Value Decisions",
+        "belief": "Defining the problems worth solving is the foundation of product management",
+        "highlight": "Real-world evidence for digital interventions",
+        "detail": "At Health2Sync, I proposed making clinical lab data a strategic asset of the company, reducing reliance on user input. We connected 25+ clinical labs and 120+ clinics, and the company expanded its scope of service from diabetes to all chronic metabolic disorders. The data later supported a real-world evidence paper published in JMIR."
+      },
+      {
+        "id": "product-quality",
+        "title": "Product Quality",
+        "belief": "The quality of an AI product is the basis for earning market trust",
+        "highlight": "Established software verification and UI/UX review",
+        "detail": [
+          "Established SOPs for UI/UX review and software verification, giving teams a shared basis for quality control.",
+          "Defined AI performance metrics (sensitivity, specificity, accuracy, processing time) and testing requirements at the PRD stage."
+        ]
+      },
+      {
+        "id": "cost-control",
+        "title": "Cost Control",
+        "belief": "Less rework saves money and helps the team work more smoothly",
+        "highlight": "TFDA submission two weeks ahead of schedule",
+        "detail": [
+          "During the VeriSee platform consolidation, took the initiative to coordinate and merge workflows across regulatory, R&D and product teams, reducing rework and reaching the TFDA submission milestone two weeks early.",
+          "Iteratively optimized an AI job-matching tool I built myself, cutting the cost of analyzing each job posting by 87%."
+        ]
+      },
+      {
+        "id": "operations-risk",
+        "title": "Operations & Risk Management",
+        "belief": "Turn recurring problems into process, so improvement doesn't depend on individuals",
+        "highlight": "Brought agile principles into QMS procedures",
+        "detail": [
+          "Improved existing QMS procedures by bringing agile's responsiveness to change into a waterfall process.",
+          "Designed and launched the Acer Medical Management Platform, replacing scattered, out-of-date information across teams with one place to manage software licenses, versions, distributors and customers."
+        ]
+      },
+      {
+        "id": "positioning-adoption",
+        "title": "Positioning & Adoption",
+        "belief": "Find the way into the market, then work with users to put the product into practice",
+        "highlight": "Deployed across 13+ regions and 500+ sites",
+        "detail": [
+          "The VeriSee ophthalmic AI product line I managed is deployed across 13+ regions and 500+ clinical and screening sites.",
+          "VeriSee AMD opened up a new customer segment, optometry clinics and health screening centers, and reached 10+ sites within six months of launch."
+        ]
+      }
+    ]
+  },
+  "workingStyle": {
+    "title": "How I work",
+    "points": [
+      "Decide with evidence: define hypotheses and success metrics first, then validate with data or a small-scale PoC.",
+      "Turn recurring problems into process, so improvement doesn't depend on individuals and there is guidance when similar issues come up again.",
+      "Think it through independently first, then bring a concrete proposal to the team for discussion."
+    ],
+    "quote": "Chase excellence, success will follow."
+  },
+  "ai": {
+    "meta": {
+      "title": "Let your AI get to know me | Yu-Zhen Tu 涂玉臻",
+      "description": "Give my career information to the AI you already use and ask it about me directly. Answers are based on information I compiled."
+    },
+    "title": "Let your AI get to know me",
+    "intro": "Give this career information to the AI you already use, and ask directly:",
+    "questions": [
+      "How does Yu-Zhen decide whether something is worth doing? Give a real example.",
+      "How does Yu-Zhen handle disagreements between teams?",
+      "(Paste a job description) Which of Yu-Zhen's experiences are relevant to this role?"
+    ],
+    "disclaimer": "Answers are based on information I compiled. AI can still get things wrong, so please confirm anything important with me.",
+    "methods": [
+      {
+        "title": "Quickest way: copy this text and paste it into your AI",
+        "text": "Please read the following URL and introduce Yu-Zhen Tu based on its content.\n{site}/llms-full.txt"
+      },
+      {
+        "title": "Advanced: add a connector in a tool that supports MCP",
+        "text": "{site}/mcp"
+      }
+    ],
+    "home": {
+      "label": "Home",
+      "href": "/en"
+    }
+  },
+  "footer": {
+    "links": {
+      "resume": {
+        "label": "Resume",
+        "href": "/resume"
+      },
+      "ai": {
+        "label": "Ask AI about me",
+        "href": "/en/ai"
+      },
+      "linkedin": {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/yu-zhen-tu-251805135/"
+      },
+      "source": {
+        "label": "Source code",
+        "href": "https://github.com/corytu/product-perspective"
+      }
+    },
+    "theme": {
+      "label": "Appearance",
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "copyright": "© {year} Yu-Zhen Tu"
+  }
+}

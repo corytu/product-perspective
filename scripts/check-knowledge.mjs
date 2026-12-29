@@ -1,4 +1,4 @@
-// 檢查 src/data/knowledge.json 的 id、參照與網址是否正確
+// 檢查 src/data/knowledge.json 的 id、參照與網址是否正確，以及中英文案（src/i18n/）的結構是否一致
 // 用法：npm run check:knowledge
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -6,7 +6,9 @@ import path from 'node:path';
 const root = path.resolve(import.meta.dirname, '..');
 const readJson = async (file) => JSON.parse(await readFile(path.join(root, file), 'utf8'));
 const k = await readJson('src/data/knowledge.json');
-const { cards } = (await readJson('src/i18n/zh-TW.json')).success;
+const zh = await readJson('src/i18n/zh-TW.json');
+const en = await readJson('src/i18n/en.json');
+const { cards } = zh.success;
 
 const problems = [];
 
@@ -47,10 +49,26 @@ if (signature(k.dimensions, 'name') !== signature(cards, 'title')) {
   problems.push('dimensions 的 id 或名稱和 src/i18n/zh-TW.json 的 success.cards 不一致');
 }
 
+// 中英文案的欄位與陣列長度要相同；卡片 id（網址 hash）與 headline 兩版共用，內容也要相同
+function compareShape(a, b, at) {
+  const kind = (x) => (Array.isArray(x) ? 'array' : typeof x);
+  if (kind(a) !== kind(b)) {
+    problems.push(`en.json 和 zh-TW.json 結構不一致：${at}`);
+  } else if (typeof a === 'object') {
+    for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) compareShape(a[key], b[key], at ? `${at}.${key}` : key);
+  }
+}
+compareShape(zh, en, '');
+const cardIds = (dict) => dict.success?.cards?.map((card) => card.id).join('、');
+if (cardIds(zh) !== cardIds(en)) problems.push('en.json 和 zh-TW.json 的 success.cards id 或順序不一致');
+if (zh.hero.headline.join('\n') !== en.hero?.headline?.join?.('\n')) {
+  problems.push('en.json 和 zh-TW.json 的 hero.headline 不一致');
+}
+
 if (problems.length > 0) {
-  console.error(['knowledge.json 有問題：', ...problems.map((p) => `  - ${p}`)].join('\n'));
+  console.error(['內容有問題：', ...problems.map((p) => `  - ${p}`)].join('\n'));
   process.exit(1);
 }
 console.log(
-  `knowledge.json 沒有問題：${k.achievements.length} 筆成果、${k.caseStudies.length} 個案例、${k.workingStyle.length} 個工作方式主題`,
+  `knowledge.json 與中英文案沒有問題：${k.achievements.length} 筆成果、${k.caseStudies.length} 個案例、${k.workingStyle.length} 個工作方式主題`,
 );
