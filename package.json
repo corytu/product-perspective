@@ -8,6 +8,7 @@
     "build": "astro build",
     "build:offline": "astro build && node scripts/make-offline.mjs",
     "preview": "astro preview --host",
+    "check:knowledge": "node scripts/check-knowledge.mjs",
     "astro": "astro",
     "deploy": "astro build && wrangler deploy"
   },
@@ -16,6 +17,7 @@
     "astro": "^7.5.2"
   },
   "devDependencies": {
+    "sharp": "^0.35.6",
     "wrangler": "^4.176.0"
   }
 }
