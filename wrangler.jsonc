@@ -2,10 +2,18 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "product-perspective",
   "compatibility_date": "2026-12-20",
-  // 純靜態網站：只上傳 astro build 的輸出，不需要 Worker 程式（main）或 @astrojs/cloudflare adapter
+  // Worker 只處理 /mcp；網站本身是 astro build 的靜態輸出，不需要 @astrojs/cloudflare adapter
+  "main": "./src/worker.ts",
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    // 讓 Worker 能把 /mcp 以外的請求交回靜態資源
+    "binding": "ASSETS"
     // html_handling 預設為 auto-trailing-slash：dist/resume.html 會以 /resume 提供
+    // run_worker_first 預設為 false：有對應檔案的請求直接回傳檔案，不經過 Worker
+  },
+  // 在 Cloudflare 的 Workers Logs 查看 MCP 使用量（工具名稱與時間）與請求來源
+  "observability": {
+    "enabled": true
   },
   // PR 分支由 Cloudflare Workers Builds 執行 wrangler preview，需要這個區塊（可為空）
   "previews": {}

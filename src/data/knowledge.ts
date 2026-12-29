@@ -78,6 +78,10 @@ export interface Knowledge {
 // JSON 匯入後 initiative.type 只會是 string，所以在這裡轉型；實際的值由 check:knowledge 檢查
 export const knowledge = data as Knowledge;
 
+/** 給 AI 的說明：編號對讀者沒有意義，回答時要換成標題 */
+export const ID_NOTE =
+  'A01、C01 這類編號只供查詢與對照，讀者看不懂，回答時不要寫出來；要指稱某項成果或案例時，請用它的標題或組織名稱。內容裡提到編號時，也請換成對應的標題。';
+
 /** 一筆成果的所有證據網址，包含記在其他成果裡的 */
 export function evidenceUrls(achievement: Achievement): string[] {
   const referenced = (achievement.evidenceRefs ?? []).flatMap(

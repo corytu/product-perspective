@@ -5,7 +5,7 @@
  *
  * llmstxt.org 規定 H2 只用於連結清單，所以共用的開頭（規則、不在範圍內的主題）用 H3。
  */
-import { evidenceUrls, knowledge } from '../data/knowledge';
+import { ID_NOTE, evidenceUrls, knowledge } from '../data/knowledge';
 import type { Achievement, CaseStudy, Topic } from '../data/knowledge';
 
 const LANGUAGE_NOTE =
@@ -96,6 +96,7 @@ export function llmsText(site: URL): string {
       '## 連結',
       bullets([
         `[完整知識庫](${url('/llms-full.txt')}): 成果、案例、工作方式、想找的職位與經驗邊界的全文`,
+        `[MCP 伺服器](${url('/mcp')}): 給支援 MCP 的 AI 工具查詢同一份知識庫，唯讀、不需要登入。Claude 可新增為自訂連接器；Claude Code 執行 \`claude mcp add --transport http yu-zhen-tu ${url('/mcp')}\``,
         `[英文履歷](${url('/resume')})`,
         `[LinkedIn](${linkedin})`,
       ]),
@@ -109,6 +110,8 @@ export function llmsFullText(): string {
   return (
     blocks(
       opening(),
+      '### 關於編號',
+      ID_NOTE,
       profile(),
       '## 成果清單',
       ...k.achievements.map(achievement),
