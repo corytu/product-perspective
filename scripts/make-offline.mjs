@@ -35,10 +35,10 @@ async function inlineFonts(text) {
 async function convert(file) {
   let html = await readFile(path.join(dist, file), 'utf8');
 
-  // 拿掉離線時用不到的連結：字型預先載入、sitemap
+  // 拿掉離線時用不到的連結：字型預先載入、sitemap、給 AI 讀的 llms.txt
   html = html
     .replace(/<link[^>]*rel="preload"[^>]*as="font"[^>]*>/g, '')
-    .replace(/<link[^>]*rel="sitemap"[^>]*>/g, '');
+    .replace(/<link[^>]*rel="(?:sitemap|alternate)"[^>]*>/g, '');
 
   // 外部 CSS 改成內嵌
   for (const [tag, href] of [...html.matchAll(/<link rel="stylesheet" href="(\/[^"]+\.css)"\s*\/?>/g)]) {

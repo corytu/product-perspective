@@ -9,7 +9,9 @@ const t = strings.ai;
 // 文案裡的「{site}」換成 astro.config.mjs 的 site（結尾不含斜線）
 const withSite = (text: string) => text.replace('{site}', Astro.site!.origin);
 
-const footer = { ...strings.footer, links: { home: t.home, ...strings.footer.links } };
+// 頁尾用「首頁」取代指向這一頁的連結
+const { ai: _self, ...links } = strings.footer.links;
+const footer = { ...strings.footer, links: { home: t.home, ...links } };
 ---
 
 <Base title={t.meta.title} description={t.meta.description}>

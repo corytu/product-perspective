@@ -121,6 +121,10 @@
         "label": "履歷",
         "href": "/resume"
       },
+      "ai": {
+        "label": "問 AI 認識我",
+        "href": "/ai"
+      },
       "linkedin": {
         "label": "LinkedIn",
         "href": "https://www.linkedin.com/in/yu-zhen-tu-251805135/"
