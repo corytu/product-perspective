@@ -1,0 +1,102 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { getStrings } from '../i18n';
+
+const strings = getStrings(Astro.currentLocale);
+const t = strings.ai;
+
+// 文案裡的「{site}」換成 astro.config.mjs 的 site（結尾不含斜線）
+const withSite = (text: string) => text.replace('{site}', Astro.site!.origin);
+
+// 頁尾用「首頁」取代指向這一頁的連結
+const { ai: _self, ...links } = strings.footer.links;
+const footer = { ...strings.footer, links: { home: t.home, ...links } };
+---
+
+<Base title={t.meta.title} description={t.meta.description}>
+  <main class="ai">
+    <div class="container ai__inner">
+      <h1>{t.title}</h1>
+      <p>{t.intro}</p>
+      <ul class="ai__questions">
+        {t.questions.map((question) => <li>{question}</li>)}
+      </ul>
+      <p class="ai__disclaimer">{t.disclaimer}</p>
+
+      {
+        t.methods.map((method) => (
+          <section class="ai__method">
+            <h2>{method.title}</h2>
+            <pre><code>{withSite(method.text)}</code></pre>
+          </section>
+        ))
+      }
+    </div>
+  </main>
+  <SiteFooter t={footer} />
+</Base>
+
+<style>
+  .ai {
+    padding-block: clamp(64px, 10vw, 120px);
+  }
+
+  /* 和首頁各區塊左側對齊，只限制內容寬度 */
+  .ai__inner > * {
+    max-width: 760px;
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.25rem);
+    font-weight: 700;
+  }
+
+  h1 + p {
+    margin: 1.5rem 0 0;
+  }
+
+  .ai__questions {
+    margin: 1rem 0 0;
+    padding-left: 1.2em;
+    display: grid;
+    gap: 10px;
+  }
+
+  .ai__questions li::marker {
+    color: var(--accent-2);
+  }
+
+  .ai__disclaimer {
+    margin: 1.5rem 0 0;
+    color: var(--text-muted);
+    text-wrap: pretty;
+  }
+
+  .ai__method {
+    margin-top: clamp(40px, 6vw, 56px);
+  }
+
+  .ai__method h2 {
+    font-size: 1.375rem;
+  }
+
+  .ai__method pre {
+    margin: 1rem 0 0;
+    padding: 16px 20px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface);
+    /* 長網址在手機上自動換行，不超出畫面 */
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .ai__method code {
+    font: inherit;
+    font-size: 1rem;
+    /* 點一下就選取整段，方便複製 */
+    -webkit-user-select: all;
+    user-select: all;
+  }
+</style>

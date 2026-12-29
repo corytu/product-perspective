@@ -3,7 +3,7 @@
 涂玉臻（Yu-Zhen Tu）的個人網站：產品經理的自我介紹與履歷。以 Astro 建置的靜態網站，加上一個讓 AI 工具查詢經歷的唯讀 MCP 伺服器，部署在 Cloudflare Workers。
 
 - 線上網址：<https://product-perspective.yuzhentu.workers.dev>
-- 頁面：首頁 `/`、履歷 `/resume`
+- 頁面：首頁 `/`、履歷 `/resume`、給訪客的 AI 使用說明 `/ai`
 - 給 AI 讀的文字檔：精簡版 `/llms.txt`、完整知識庫 `/llms-full.txt`
 - MCP 伺服器：`/mcp`（見〈[用 AI 工具連線](#用-ai-工具連線)〉）
 - 歡迎 fork 這個網站架構改成自己的，請先看〈[Fork 指南](#fork-指南)〉與〈[授權](#授權)〉。
@@ -20,7 +20,7 @@
 | 層面 | 採用 | 位置 |
 | --- | --- | --- |
 | 框架 | Astro 7，純靜態輸出（`output: 'static'`）。`build.format: 'file'` 搭配 `trailingSlash: 'never'`，讓 `dist/resume.html` 以 `/resume` 提供 | `astro.config.mjs` |
-| 內容 | 履歷是 Markdown，建置時由 `resume-html.ts` 加工（抽出名字、外部連結開新分頁、日期區間、職位區塊）；首頁文案是 JSON | `src/content/resume.md`、`src/lib/resume-html.ts`、`src/i18n/zh-TW.json` |
+| 內容 | 履歷是 Markdown，建置時由 `resume-html.ts` 加工（抽出名字、外部連結開新分頁、日期區間、職位區塊）；首頁與 `/ai` 的文案是 JSON | `src/content/resume.md`、`src/lib/resume-html.ts`、`src/i18n/zh-TW.json` |
 | 給 AI 的資料 | 公開知識庫是一份 JSON，建置時由靜態端點產生 `/llms.txt`（格式依 [llmstxt.org](https://llmstxt.org)）與 `/llms-full.txt`；`_headers` 為兩者加上 UTF-8 charset | `src/data/`、`src/lib/llms-text.ts`、`src/pages/llms*.txt.ts`、`public/_headers` |
 | MCP 伺服器 | Cloudflare Worker 只處理 `/mcp`，用官方的 [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk)（Streamable HTTP、無狀態、唯讀、不需登入），資料和文字檔同一份；工具參數用 `zod` 定義 | `src/worker.ts`、`src/mcp/server.ts` |
 | 多語系 | Astro i18n 路由：預設 `zh-TW`（無網址前綴），已保留 `en`，但目前只有 `zh-TW` 字典 | `astro.config.mjs`、`src/i18n/index.ts` |
@@ -45,13 +45,13 @@
 │   ├── components/          # Hero、Success、WorkingStyle、SiteFooter
 │   ├── content/resume.md    # 履歷內容
 │   ├── data/                # 公開知識庫（knowledge.json）與型別
-│   ├── i18n/                # 首頁文案（zh-TW.json）與語系查詢
+│   ├── i18n/                # 首頁與 /ai 的文案（zh-TW.json）與語系查詢
 │   ├── layouts/Base.astro   # <head>、SEO / Open Graph meta
 │   ├── lib/
 │   │   ├── llms-text.ts     # 把知識庫轉成 llms.txt、llms-full.txt 的內容
 │   │   └── resume-html.ts   # 履歷 HTML 的建置時加工
 │   ├── mcp/server.ts        # MCP 伺服器的工具與使用說明
-│   ├── pages/               # index.astro（首頁）、resume.astro（履歷）、llms.txt.ts、llms-full.txt.ts
+│   ├── pages/               # index.astro（首頁）、resume.astro（履歷）、ai.astro（AI 使用說明）、llms.txt.ts、llms-full.txt.ts
 │   ├── styles/global.css
 │   └── worker.ts            # Cloudflare Worker 進入點，只處理 /mcp
 ├── astro.config.mjs         # Astro 設定（site、i18n、字型、sitemap）
@@ -73,7 +73,7 @@
    - `npm run preview`：預覽建置結果（只有靜態網站，不含 `/mcp`）
    - `npm run dev:worker`：建置後在本機啟動 Worker，網站在 <http://localhost:8787>，MCP 端點在 `http://localhost:8787/mcp`
    - `npm run deploy`：建置後用 Wrangler 部署到 Cloudflare（需先 `npx wrangler login`）
-5. 履歷內容只要改 `src/content/resume.md`；首頁文案在 `src/i18n/zh-TW.json`；給 AI 的知識庫只改 `src/data/knowledge.json`（內容有變時一併更新 `meta.lastUpdated`），改完執行 `npm run check:knowledge`。三者各自獨立，同一件事有變動時要分別更新。
+5. 履歷內容只要改 `src/content/resume.md`；首頁與 `/ai` 的文案在 `src/i18n/zh-TW.json`；給 AI 的知識庫只改 `src/data/knowledge.json`（內容有變時一併更新 `meta.lastUpdated`），改完執行 `npm run check:knowledge`。三者各自獨立，同一件事有變動時要分別更新。
 6. 分享預覽圖 `public/og.jpg` 由 `scripts/generate-og.mjs` 產生，改了照片、名字或第一行 headline 才需要重跑（用法見腳本開頭註解）。
 
 ## 用 AI 工具連線
@@ -84,7 +84,7 @@
 - **Claude Code**：執行 `claude mcp add --transport http yu-zhen-tu https://product-perspective.yuzhentu.workers.dev/mcp`。
 - **其他工具**：選擇 Streamable HTTP，貼上網址。
 
-要逐一測試工具，可執行 `npx @modelcontextprotocol/inspector`。
+要逐一測試工具，可執行 `npx @modelcontextprotocol/inspector`。給一般訪客看的說明在 `/ai` 頁面。
 
 每次呼叫工具會在 Cloudflare 的 Workers Logs 記錄工具名稱與時間，不記錄查詢內容；Cloudflare 另外會記錄請求的來源資訊（例如標頭）。
 
@@ -96,7 +96,7 @@
 2. 雙擊 `offline/index.html`，用瀏覽器開啟。要放到別台電腦時，請複製整個 `offline/` 資料夾，不要只複製 HTML 檔。
 3. 出門前先關掉 Wi-Fi 開一次，確認首頁與履歷都正常。
 
-LinkedIn、論文等外部連結仍需要網路。
+LinkedIn、論文等外部連結，以及 `/ai` 頁面上要給 AI 讀取的網址，仍需要網路。
 
 如果有內容無法離線使用（例如字型沒下載到、新增的頁面還沒支援），指令會列出原因並中止，`offline/` 維持上一次的版本。新增頁面時，要在 `scripts/make-offline.mjs` 補上該頁的網址轉換。
 
@@ -125,7 +125,7 @@ LinkedIn、論文等外部連結仍需要網路。
 
 - **程式碼**以 [MIT 授權](LICENSE.txt)釋出，可自由使用、修改與散布。
 - **字型不適用 MIT 授權**，依 SIL Open Font License 1.1 授權：[Noto Sans TC](public/licenses/OFL-NotoSansTC.txt)、[Atkinson Hyperlegible Next](public/licenses/OFL-AtkinsonHyperlegibleNext.txt)。授權檔會隨網站與離線版一起發布。
-- **個人內容不在 MIT 授權範圍內，保留所有權利**，包含履歷（`src/content/resume.md`）、形象照（`src/assets/portrait-cropped.webp`）、分享預覽圖（`public/og.jpg`）、首頁文案（`src/i18n/zh-TW.json`）與公開知識庫（`src/data/knowledge.json`，以及由它產生的 `/llms.txt`、`/llms-full.txt`）。fork 時請替換成自己的內容。
+- **個人內容不在 MIT 授權範圍內，保留所有權利**，包含履歷（`src/content/resume.md`）、形象照（`src/assets/portrait-cropped.webp`）、分享預覽圖（`public/og.jpg`）、網站文案（`src/i18n/zh-TW.json`）與公開知識庫（`src/data/knowledge.json`，以及由它產生的 `/llms.txt`、`/llms-full.txt`）。fork 時請替換成自己的內容。
 
 ## 貢獻
 

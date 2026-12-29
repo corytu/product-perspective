@@ -87,11 +87,43 @@
     ],
     "quote": "Chase excellence, success will follow."
   },
+  "ai": {
+    "meta": {
+      "title": "讓你的 AI 認識我｜涂玉臻 Yu-Zhen Tu",
+      "description": "把我的經歷資料交給你慣用的 AI，直接問關於我的問題。回答以我整理的資料為依據。"
+    },
+    "title": "讓你的 AI 認識我",
+    "intro": "把這份經歷資料交給你慣用的 AI，就能直接問：",
+    "questions": [
+      "他怎麼判斷一件事值不值得做？舉一個實際例子。",
+      "跨部門意見不同時，他怎麼處理？",
+      "（貼上職缺）他的哪些經驗和這個職位相關？"
+    ],
+    "disclaimer": "回答以我整理的資料為依據。AI 仍可能答錯，重要資訊請向我本人確認。",
+    "methods": [
+      {
+        "title": "最快的方法：複製這段文字，貼給你的 AI",
+        "text": "請讀取以下網址，根據內容介紹涂玉臻。\n{site}/llms-full.txt"
+      },
+      {
+        "title": "進階：在支援 MCP 的工具中新增連接器",
+        "text": "{site}/mcp"
+      }
+    ],
+    "home": {
+      "label": "首頁",
+      "href": "/"
+    }
+  },
   "footer": {
     "links": {
       "resume": {
         "label": "履歷",
         "href": "/resume"
+      },
+      "ai": {
+        "label": "問 AI 認識我",
+        "href": "/ai"
       },
       "linkedin": {
         "label": "LinkedIn",
