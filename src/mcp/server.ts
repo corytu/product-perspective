@@ -4,7 +4,7 @@
  */
 import { McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';
-import { evidenceUrls, knowledge } from '../data/knowledge';
+import { ID_NOTE, evidenceUrls, knowledge } from '../data/knowledge';
 import type { Achievement } from '../data/knowledge';
 
 // aiRules 與 outOfScope 的文字用這些標題互相指稱，回傳資料時要附上同樣的標題，AI 才對得上
@@ -24,12 +24,14 @@ ${knowledge.aiRules.map((rule, i) => `${i + 1}. ${rule}`).join('\n')}
 「${TITLES.outOfScope}」清單：
 ${knowledge.outOfScope.map((topic) => `- ${topic}`).join('\n')}
 
-條目沒有證據連結時，引用條目編號並說明沒有公開連結。條目沒有標示是否為本人提案時，不要說成本人提案。
+${ID_NOTE}
+
+條目沒有證據連結時，說明沒有公開連結即可。條目沒有標示是否為本人提案時，不要說成本人提案。
 
 比對職缺時，請呼叫 list_achievements、get_role_preferences、get_experience_scope，以及 get_profile（語言、學歷證照），並用 get_achievement 查看相關成果的細節；逐條引用證據，並標出查不到證據的需求。`;
 
 const USAGE =
-  '只根據回傳內容回答，並引用證據連結；團隊成果不要寫成個人獨力完成；查不到就說「沒有記錄，建議在面試時直接詢問本人」。';
+  '只根據回傳內容回答，並引用證據連結；回答時不要寫出 A01、C01 這類編號，改用標題；團隊成果不要寫成個人獨力完成；查不到就說「沒有記錄，建議在面試時直接詢問本人」。';
 
 /** 摘要給人看；JSON 同時放進文字與 structuredContent，因為有些用戶端只把文字交給模型 */
 function reply(summary: string, data: Record<string, unknown>) {

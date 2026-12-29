@@ -5,7 +5,7 @@
  *
  * llmstxt.org 規定 H2 只用於連結清單，所以共用的開頭（規則、不在範圍內的主題）用 H3。
  */
-import { evidenceUrls, knowledge } from '../data/knowledge';
+import { ID_NOTE, evidenceUrls, knowledge } from '../data/knowledge';
 import type { Achievement, CaseStudy, Topic } from '../data/knowledge';
 
 const LANGUAGE_NOTE =
@@ -110,6 +110,8 @@ export function llmsFullText(): string {
   return (
     blocks(
       opening(),
+      '### 關於編號',
+      ID_NOTE,
       profile(),
       '## 成果清單',
       ...k.achievements.map(achievement),
