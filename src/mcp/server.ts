@@ -91,7 +91,11 @@ const dimensionIds = knowledge.dimensions.map((d) => d.id) as [string, ...string
 const dimensionList = knowledge.dimensions.map((d) => `${d.id}（${d.name}）`).join('、');
 
 export function createServer(): McpServer {
-  const server = new McpServer({ name: 'product-perspective', version: '1.0.0' }, { instructions: INSTRUCTIONS });
+  const server = new McpServer(
+    { name: 'product-perspective', version: '1.0.0' },
+    // 工具清單固定，不提供變更通知；worker.ts 也不開放 subscriptions/listen
+    { instructions: INSTRUCTIONS, capabilities: { tools: { listChanged: false } } },
+  );
 
   server.registerTool(
     'get_profile',
