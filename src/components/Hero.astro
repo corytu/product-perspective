@@ -30,7 +30,7 @@ const { t } = Astro.props;
     {/* 名字與 headline 像視力檢查表：一行比一行小，載入時由上而下逐行對焦 */}
     <h1 id="hero-name" class="hero__name focus" style="--i: 0">
       <span class="hero__name-primary">{t.name.primary}</span>
-      <span class="hero__name-secondary" lang="en">{t.name.secondary}</span>
+      <span class="hero__name-secondary" lang={Astro.currentLocale === 'en' ? 'zh-TW' : 'en'}>{t.name.secondary}</span>
     </h1>
     <p class="hero__headline" lang="en">
       {
@@ -105,6 +105,11 @@ const { t } = Astro.props;
     font-size: clamp(3rem, 2rem + 4vw, 4.5rem);
     font-weight: 700;
     letter-spacing: 0.06em;
+  }
+
+  /* 加寬字距是給中文名字的，英文名字用正常字距 */
+  .hero__name-primary:lang(en) {
+    letter-spacing: normal;
   }
 
   .hero__name-secondary {

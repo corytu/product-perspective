@@ -9,7 +9,7 @@ const { t } = Astro.props;
 ---
 
 <section class="working" aria-labelledby="working-title">
-  <div class="container working__inner">
+  <div class="container">
     <h2 id="working-title">{t.title}</h2>
     <ul class="working__points">
       {t.points.map((point) => <li>{point}</li>)}
@@ -26,11 +26,7 @@ const { t } = Astro.props;
     border-top: 1px solid var(--border);
   }
 
-  /* 和其他區塊左側對齊，只限制內容寬度 */
-  .working__inner > * {
-    max-width: 880px;
-  }
-
+  /* 不另設 max-width：寬度跟著 .container，英文版最長的一點（約 1070px）在夠寬的電腦螢幕上才能排成一行 */
   .working__points {
     margin: clamp(24px, 4vw, 40px) 0 0;
     padding-left: 1.2em;

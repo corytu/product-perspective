@@ -162,11 +162,10 @@ const { t } = Astro.props;
   }
 
   /*
-   * 46em ≈ 782px：引言在電腦螢幕上排成一行，文字稍微變長也還有空間。
+   * 不另設 max-width：寬度跟著 .container，中英文引言在夠寬的電腦螢幕上都能排成一行。
    * 必須換行時（平板、手機）用 text-wrap: pretty 避免最後一行只剩一個字。
    */
   .success__intro {
-    max-width: 46em;
     margin: 1rem 0 0;
     color: var(--text-muted);
     text-wrap: pretty;
@@ -222,7 +221,7 @@ const { t } = Astro.props;
     color: var(--accent);
   }
 
-  /* 中文每行約 36 字，避免寬螢幕上行長過長 */
+  /* 逐列版面：中文每行約 36 字，避免行長過長（工作清單版面在下方另外放寬） */
   .claim__detail {
     max-width: 36em;
     margin: 0.75rem 0 0;
@@ -252,7 +251,8 @@ const { t } = Astro.props;
     border-block: 1px solid var(--border);
   }
 
-  .claims__index {
+  /* 只在沒有 hidden 時設定 display，否則會蓋過 hidden，窄螢幕就會重複顯示清單 */
+  .claims__index:not([hidden]) {
     display: flex;
     flex-direction: column;
     border-right: 1px solid var(--border);
@@ -351,7 +351,10 @@ const { t } = Astro.props;
     font-size: 1.75rem;
   }
 
+  /* 內文填滿右欄，只在右側留 24px；欄寬本身已限制行長（最寬約 707px，中文每行約 44 字） */
   .is-worklist .claim__detail {
+    max-width: none;
     margin-top: 1.1rem;
+    margin-right: 24px;
   }
 </style>

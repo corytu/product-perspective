@@ -1,0 +1,45 @@
+---
+// 切換到同一頁的另一種語言。只是一般連結，不需要 JS，也不依瀏覽器語言自動導向。
+import { localizedPaths } from '../i18n';
+
+interface Props {
+  /** 顯示在頁面右上角；沒有設定時跟著所在位置排列（頁尾） */
+  corner?: boolean;
+  /** 疊在首屏照片上：首屏不隨深色模式變色，文字也要用固定的深色 */
+  onHero?: boolean;
+}
+
+const { corner = false, onHero = false } = Astro.props;
+const target = Astro.currentLocale === 'en' ? 'zh-TW' : 'en';
+const label = { 'zh-TW': '中文', en: 'English' }[target];
+---
+
+<a
+  class:list={['language-link', { 'language-link--corner': corner, 'language-link--on-hero': onHero }]}
+  href={localizedPaths(Astro.url.pathname)[target]}
+  lang={target}
+  hreflang={target}>{label}</a
+>
+
+<style>
+  .language-link {
+    display: inline-block;
+    padding-block: 6px;
+    color: var(--text);
+    text-underline-offset: 4px;
+  }
+
+  /* 右緣和 .container 對齊 */
+  .language-link--corner {
+    position: absolute;
+    z-index: 1;
+    top: 12px;
+    right: max(var(--gutter), (100% - var(--content-width)) / 2);
+    padding-block: 8px;
+    font-size: 0.9375rem;
+  }
+
+  .language-link--on-hero {
+    color: var(--charcoal);
+  }
+</style>

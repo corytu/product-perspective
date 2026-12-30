@@ -1,5 +1,6 @@
 ---
 import { Font } from 'astro:assets';
+import { cleanPath, defaultLocale, localizedPaths } from '../i18n';
 import '../styles/global.css';
 
 interface Props {
@@ -9,14 +10,20 @@ interface Props {
   lang?: string;
   /** Open Graph 類型：首頁 website、履歷 profile */
   ogType?: 'website' | 'profile';
+  /** 這一頁有中英兩個版本時設為 true，會加上 hreflang */
+  translated?: boolean;
 }
 
-const { title, description, lang = Astro.currentLocale ?? 'zh-TW', ogType = 'website' } = Astro.props;
+const { title, description, lang = Astro.currentLocale ?? 'zh-TW', ogType = 'website', translated = false } = Astro.props;
 
-// 絕對網址依 astro.config.mjs 的 site 產生。build.format 為 'file' 時建置中的路徑是 /resume.html，
-// 但實際網址是 /resume，所以去掉 .html（index 則是根目錄 /）。
-const pathname = Astro.url.pathname.replace(/(?:index)?\.html$/, '');
-const canonical = new URL(pathname, Astro.site).href;
+// 絕對網址依 astro.config.mjs 的 site 產生
+const canonical = new URL(cleanPath(Astro.url.pathname), Astro.site).href;
+const alternates = translated
+  ? Object.entries(localizedPaths(Astro.url.pathname)).map(([locale, path]) => ({
+      locale,
+      href: new URL(path, Astro.site).href,
+    }))
+  : [];
 // 分享預覽圖：1200×630 JPEG，由 scripts/generate-og.mjs 產生
 const ogImage = new URL('/og.jpg', Astro.site).href;
 const ogImageAlt = 'Yu-Zhen Tu — Product Manager';
@@ -32,6 +39,12 @@ const ogLocale = ogLocales[lang] ?? lang.replace('-', '_');
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternates.map(({ locale, href }) => <link rel="alternate" hreflang={locale} href={href} />)}
+    {
+      alternates
+        .filter(({ locale }) => locale === defaultLocale)
+        .map(({ href }) => <link rel="alternate" hreflang="x-default" href={href} />)
+    }
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable profile" />
@@ -59,6 +72,11 @@ const ogLocale = ogLocales[lang] ?? lang.replace('-', '_');
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={ogLocale} />
+    {
+      alternates
+        .filter(({ locale }) => locale !== lang)
+        .map(({ locale }) => <meta property="og:locale:alternate" content={ogLocales[locale]} />)
+    }
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />

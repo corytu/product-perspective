@@ -2,6 +2,8 @@
 interface Link {
   label: string;
   href: string;
+  /** 連結文字和頁面語言不同時才需要 */
+  lang?: string;
 }
 
 interface Props {
@@ -37,7 +39,7 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
                 {link.label}
               </a>
             ) : (
-              <a href={link.href}>{link.label}</a>
+              <a href={link.href} lang={link.lang} hreflang={link.lang}>{link.label}</a>
             )}
           </li>
         ))
@@ -45,6 +47,8 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
     </ul>
     {/* 設定放右側，和左側的連結分組。外觀選單需要 JS，預設 hidden，由下方 script 開啟 */}
     <div class="site-footer__settings">
+      {/* 有中英兩個版本的頁面，在這裡放語言切換連結 */}
+      <slot name="settings" />
       <label class="site-footer__theme" data-theme-setting hidden>
         <span>{t.theme.label}</span>
         <select autocomplete="off">

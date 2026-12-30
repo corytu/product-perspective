@@ -9,10 +9,14 @@ const { name, body } = enhanceResumeHtml(await compiledContent());
 
 const linkedin = 'https://www.linkedin.com/in/yu-zhen-tu-251805135/';
 
+// 履歷是英文頁，站內連結指向英文版；另外留一個連結，讓從中文版進來的訪客回得去
+const zhHome = { label: '中文首頁', href: '/', lang: 'zh-TW' };
+
 const footer = {
   links: {
-    home: { label: 'Home', href: '/' },
-    ai: { label: 'Ask AI about me', href: '/ai' },
+    home: { label: 'Home', href: '/en' },
+    zhHome,
+    ai: { label: 'Ask AI about me', href: '/en/ai' },
     linkedin: { label: 'LinkedIn', href: linkedin },
     source: { label: 'Source code', href: 'https://github.com/corytu/product-perspective' },
   },
@@ -29,7 +33,10 @@ const footer = {
 >
   <nav class="resume-nav" aria-label="Site">
     <div class="resume-wrap resume-nav__inner">
-      <a href="/">Home</a>
+      <div class="resume-nav__links">
+        <a href="/en">Home</a>
+        <a href={zhHome.href} lang={zhHome.lang} hreflang={zhHome.lang}>{zhHome.label}</a>
+      </div>
       <button type="button" class="resume-print" data-print>Print / Save as PDF</button>
     </div>
   </nav>
@@ -68,6 +75,12 @@ const footer = {
     gap: 16px;
     min-height: 60px;
     font-size: 0.9375rem;
+  }
+
+  .resume-nav__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
   }
 
   .resume-nav a {
