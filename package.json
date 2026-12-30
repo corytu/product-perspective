@@ -4,11 +4,11 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "dev": "astro dev --host",
-    "dev:worker": "astro build && wrangler dev --ip 0.0.0.0",
+    "dev": "astro dev --host 127.0.0.1",
+    "dev:worker": "astro build && wrangler dev --ip 127.0.0.1",
     "build": "astro build",
     "build:offline": "astro build && node scripts/make-offline.mjs",
-    "preview": "astro preview --host",
+    "preview": "astro preview --host 127.0.0.1",
     "check:knowledge": "node scripts/check-knowledge.mjs",
     "astro": "astro",
     "deploy": "astro build && wrangler deploy"
