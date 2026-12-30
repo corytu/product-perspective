@@ -64,7 +64,7 @@
 ## 快速開始
 
 1. 用 VS Code 開啟專案，選「Reopen in Container」；容器建立時會自動安裝相依套件。
-2. 在容器內的終端機執行 `npm run dev`（等同 `astro dev --host`）。
+2. 在容器內的終端機執行 `npm run dev`（等同 `astro dev --host 127.0.0.1`，只接受本機與 VS Code 轉送的連線）。要讓其他裝置連線時，改執行 `npx astro dev --host`。
 3. 在宿主機瀏覽器開啟 <http://localhost:4321>。
 4. 其他指令：
    - `npm run build`：輸出靜態網站到 `dist/`
