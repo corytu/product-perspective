@@ -11,6 +11,8 @@ interface Props {
     links: Record<string, Link>;
     /** 「{year}」會換成年份：建置年份等於首次發表年時是「2026」，之後是「2026–建置年份」 */
     copyright: string;
+    /** 流量統計的聲明 */
+    analytics: string;
     /** 外觀設定的名稱與選項 */
     theme: { label: string; system: string; light: string; dark: string };
   };
@@ -58,7 +60,10 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
         </select>
       </label>
     </div>
-    <p class="site-footer__copy">{copyright}</p>
+    <div class="site-footer__bottom">
+      <p>{copyright}</p>
+      <p>{t.analytics}</p>
+    </div>
   </div>
 </footer>
 
@@ -164,8 +169,15 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
   }
 
   /* 自成一行，把第一行的空間留給連結與設定 */
-  .site-footer__copy {
+  .site-footer__bottom {
     flex-basis: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 32px;
+  }
+
+  .site-footer__bottom p {
     margin: 0;
   }
 

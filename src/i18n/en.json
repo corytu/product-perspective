@@ -140,6 +140,7 @@
       "light": "Light",
       "dark": "Dark"
     },
-    "copyright": "© {year} Yu-Zhen Tu"
+    "copyright": "© {year} Yu-Zhen Tu",
+    "analytics": "This site uses Cloudflare Web Analytics to measure page views and site performance"
   }
 }

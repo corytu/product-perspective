@@ -1,6 +1,6 @@
 # Contributing
 
-以下是本 repo 作者的 commit 與 PR 慣例。若你 fork 了這個專案，請依自己的需求修改；`CLAUDE.md` 會匯入本檔，改了也會影響 Claude Code 的行為。
+以下是本 repo 的 commit 與 PR 慣例。`CLAUDE.md` 會匯入本檔，改了也會影響 Claude Code 的行為。
 
 ## 歡迎貢獻的範圍
 
