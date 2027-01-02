@@ -77,7 +77,7 @@ function check(file, html) {
   const rooted = text.match(/\s(?:href|src|srcset|poster|action)="\/[^"]*"|url\(["']?\/[^)]*\)/g) ?? [];
   for (const ref of new Set(rooted)) problems.push(`${file}：網址沒有轉成相對路徑 ${ref.trim()}`);
 
-  // 瀏覽器在 file:// 下會擋外部的 module script。
+  // 瀏覽器在 file:// 下會擋外部的 module script
   // Cloudflare Web Analytics（data-cf-beacon）例外：載入失敗不影響頁面，離線版和原網站保持一致
   const scripts = [...(text.match(/<script[^>]*\ssrc=[^>]*>/g) ?? []), ...(text.match(/_astro\/[\w./-]+\.m?js\b/g) ?? [])];
   for (const ref of new Set(scripts)) {
