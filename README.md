@@ -6,13 +6,12 @@
 - 頁面：首頁 `/`（英文版 `/en`）、給訪客的 AI 使用說明 `/ai`（英文版 `/en/ai`）、履歷 `/resume`（只有英文）
 - 給 AI 讀的文字檔：精簡版 `/llms.txt`、完整知識庫 `/llms-full.txt`
 - MCP 伺服器：`/mcp`（見〈[用 AI 工具連線](#用-ai-工具連線)〉）
-- 歡迎 fork 這個網站架構改成自己的，請先看〈[Fork 指南](#fork-指南)〉與〈[授權](#授權)〉。
 
 > [!NOTE]
 > **AI 免責聲明**
 >
 > - 本專案的程式碼與文件由 [Claude Code](https://claude.com/claude-code)（Anthropic）協助撰寫，作者審閱後採用並負責最終內容。
-> - AI 產生的內容可能含有錯誤，或不符合最佳實務。本專案依 MIT 授權「按現狀提供」，不附任何形式的擔保；fork 或沿用前，請自行審閱、測試。
+> - AI 產生的內容可能含有錯誤，或不符合最佳實務。本專案依 MIT 授權「按現狀提供」，不附任何形式的擔保；沿用前，請自行審閱、測試。
 > - 履歷與個人陳述，以作者本人發布的版本（網站與 [LinkedIn](https://www.linkedin.com/in/yu-zhen-tu-251805135/)）為準。
 
 ## 技術架構
@@ -76,6 +75,7 @@
    - `npm run deploy`：建置後用 Wrangler 部署到 Cloudflare（需先 `npx wrangler login`）
 5. 履歷內容只要改 `src/content/resume.md`；首頁與 `/ai` 的文案在 `src/i18n/zh-TW.json` 與 `en.json`，兩份要一起改；給 AI 的知識庫只改 `src/data/knowledge.json`（內容有變時一併更新 `meta.lastUpdated`）。改完文案或知識庫後執行 `npm run check:knowledge`。三者各自獨立，同一件事有變動時要分別更新。
 6. 分享預覽圖 `public/og.jpg` 由 `scripts/generate-og.mjs` 產生，改了照片、名字或第一行 headline 才需要重跑（用法見腳本開頭註解）。
+7. 換網域時，要一起更新 `astro.config.mjs` 的 `site`、`public/robots.txt` 的 `Sitemap:`、`src/data/knowledge.json` 的網站連結、本檔的網址，以及 Cloudflare Web Analytics 後台的 hostname。
 
 ## 用 AI 工具連線
 
@@ -101,33 +101,13 @@ LinkedIn、論文等外部連結，以及 `/ai` 頁面上要給 AI 讀取的網�
 
 如果有內容無法離線使用（例如字型沒下載到、頁面連到不存在的站內網址），指令會列出原因並中止，`offline/` 維持上一次的版本。新增頁面時，站內連結會自動轉換，不需要修改腳本。
 
-## Fork 指南
-
-要把這個網站改成自己的，請逐項替換下列個人資訊與設定：
-
-- [ ] `astro.config.mjs`：`site` 改成自己的網址（canonical、`og:image`、sitemap 都依此產生）
-- [ ] `public/robots.txt`：`Sitemap:` 網址寫死了網域
-- [ ] `wrangler.jsonc` 與 `package.json`：`name`
-- [ ] `src/i18n/zh-TW.json` 與 `en.json`：全部文案、LinkedIn / GitHub 連結、版權列
-- [ ] `src/content/resume.md`：換成自己的履歷
-- [ ] `src/data/knowledge.json`：換成自己的公開知識庫（內容會原樣公開；`dimensions` 要和 `zh-TW.json` 的卡片一致）
-- [ ] README 裡的 MCP 網址與連線名稱（`yu-zhen-tu`），以及 `src/lib/llms-text.ts` 裡的連線名稱
-- [ ] 寫死在程式裡的個人資訊（不在 `src/i18n/`）：
-  - `src/pages/resume.astro`：LinkedIn 與原始碼連結、版權
-  - `src/layouts/Base.astro`：`og:site_name`、`ogImageAlt`
-- [ ] `src/layouts/Base.astro`：Cloudflare Web Analytics 的 `token` 換成自己的。不需要流量統計時，移除這段 `<script>` 與頁尾聲明（`SiteFooter.astro`，以及 `zh-TW.json`、`en.json`、`resume.astro` 的 `analytics`）
-- [ ] 圖片：
-  - `src/assets/portrait-cropped.webp`（形象照）
-  - `public/og.jpg`（用 `scripts/generate-og.mjs` 重新產生，需以 `FONT_DIR` 提供字型）
-  - `public/favicon.svg`
-- [ ] 字型：若在 `astro.config.mjs` 換字型，`public/licenses/` 的授權檔也要一併替換
-- [ ] `CONTRIBUTING.md`：改成自己的 commit / PR 慣例（`CLAUDE.md` 會匯入它）
-
 ## 授權
 
+這是作者的個人網站，不是現成的模板。程式碼可以依授權自由取用；沿用時請移除個人內容，並把網址、專案名稱與 `src/layouts/Base.astro` 裡的 Cloudflare Web Analytics token 換成自己的。
+
 - **程式碼**以 [MIT 授權](LICENSE.txt)釋出，可自由使用、修改與散布。
-- **字型不適用 MIT 授權**，依 SIL Open Font License 1.1 授權：[Noto Sans TC](public/licenses/OFL-NotoSansTC.txt)、[Atkinson Hyperlegible Next](public/licenses/OFL-AtkinsonHyperlegibleNext.txt)。授權檔會隨網站與離線版一起發布。
-- **個人內容不在 MIT 授權範圍內，保留所有權利**，包含履歷（`src/content/resume.md`）、形象照（`src/assets/portrait-cropped.webp`）、分享預覽圖（`public/og.jpg`）、網站文案（`src/i18n/zh-TW.json`、`src/i18n/en.json`）與公開知識庫（`src/data/knowledge.json`，以及由它產生的 `/llms.txt`、`/llms-full.txt`）。fork 時請替換成自己的內容。
+- **字型不適用 MIT 授權**，依 SIL Open Font License 1.1 授權：[Noto Sans TC](public/licenses/OFL-NotoSansTC.txt)、[Atkinson Hyperlegible Next](public/licenses/OFL-AtkinsonHyperlegibleNext.txt)。授權檔會隨網站與離線版一起發布。更換字型時，授權檔也要一併替換。
+- **個人內容不在 MIT 授權範圍內，保留所有權利**，包含履歷（`src/content/resume.md`）、形象照（`src/assets/portrait-cropped.webp`）、分享預覽圖（`public/og.jpg`）、網站文案（`src/i18n/zh-TW.json`、`src/i18n/en.json`）與公開知識庫（`src/data/knowledge.json`，以及由它產生的 `/llms.txt`、`/llms-full.txt`）。
 
 ## 貢獻
 
