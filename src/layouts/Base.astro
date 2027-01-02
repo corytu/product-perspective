@@ -95,5 +95,16 @@ const ogLocale = ogLocales[lang] ?? lang.replace('-', '_');
   </head>
   <body>
     <slot />
+    {/* Cloudflare Web Analytics：只在建置後的網站載入，npm run dev 不載入；離線版由 scripts/make-offline.mjs 移除 */}
+    {
+      import.meta.env.PROD && (
+        <script
+          is:inline
+          type="module"
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "6e396a3d4f6a437b91e030ec3f1fba54"}'
+        />
+      )
+    }
   </body>
 </html>

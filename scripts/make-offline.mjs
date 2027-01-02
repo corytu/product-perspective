@@ -40,6 +40,11 @@ async function convert(file) {
     .replace(/<link[^>]*rel="preload"[^>]*as="font"[^>]*>/g, '')
     .replace(/<link[^>]*rel="(?:sitemap|alternate)"[^>]*>/g, '');
 
+  // 離線版不統計流量：拿掉 Cloudflare Web Analytics 與頁尾的聲明
+  html = html
+    .replace(/<script[^>]*\sdata-cf-beacon=[^>]*>\s*<\/script>/g, '')
+    .replace(/<p[^>]*\sdata-analytics-notice[^>]*>[^<]*<\/p>/g, '');
+
   // 外部 CSS 改成內嵌
   for (const [tag, href] of [...html.matchAll(/<link rel="stylesheet" href="(\/[^"]+\.css)"\s*\/?>/g)]) {
     const css = await readFile(path.join(dist, href), 'utf8');

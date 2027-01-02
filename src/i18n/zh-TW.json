@@ -140,6 +140,7 @@
       "light": "淺色",
       "dark": "深色"
     },
-    "copyright": "© {year} Yu-Zhen Tu"
+    "copyright": "© {year} Yu-Zhen Tu",
+    "analytics": "本網站使用 Cloudflare Web Analytics 統計瀏覽量與網站效能"
   }
 }

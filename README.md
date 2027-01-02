@@ -27,6 +27,7 @@
 | 樣式與元件 | 原生 CSS，沒有 CSS 框架；`.astro` 元件組成頁面；深淺色預設跟隨系統，可在頁尾「外觀」切換（存在瀏覽器的 `localStorage`） | `src/styles/global.css`、`src/components/` |
 | 字型 | Astro 字型 API，建置時從 Google Fonts 下載並自架（Noto Sans TC、Atkinson Hyperlegible Next） | `astro.config.mjs` |
 | SEO 與分享 | `@astrojs/sitemap`、canonical、`hreflang`、Open Graph / Twitter card、`robots.txt`、分享預覽圖 | `src/layouts/Base.astro`、`public/` |
+| 流量統計 | [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/)：統計所有 HTML 頁面的瀏覽量與網站效能，頁尾有聲明。`npm run dev` 不載入；純文字檔與 `/mcp` 不在統計範圍 | `src/layouts/Base.astro`、`src/components/SiteFooter.astro` |
 | 部署 | Cloudflare Workers：Wrangler 上傳 `dist/` 的靜態檔案與 Worker 程式。有對應檔案的請求直接回傳檔案，不經過 Worker；不需要 Astro adapter | `wrangler.jsonc` |
 | 開發環境 | Dev Container（Node.js 映像，內建 Claude Code 與 GitHub CLI） | `.devcontainer/` |
 
@@ -96,7 +97,7 @@
 2. 雙擊 `offline/index.html`，用瀏覽器開啟。要放到別台電腦時，請複製整個 `offline/` 資料夾，不要只複製 HTML 檔。
 3. 出門前先關掉 Wi-Fi 開一次，確認首頁與履歷都正常。
 
-LinkedIn、論文等外部連結，以及 `/ai` 頁面上要給 AI 讀取的網址，仍需要網路。
+LinkedIn、論文等外部連結，以及 `/ai` 頁面上要給 AI 讀取的網址，仍需要網路。離線版不含流量統計，頁尾也不會顯示相關聲明。
 
 如果有內容無法離線使用（例如字型沒下載到、頁面連到不存在的站內網址），指令會列出原因並中止，`offline/` 維持上一次的版本。新增頁面時，站內連結會自動轉換，不需要修改腳本。
 
@@ -114,6 +115,7 @@ LinkedIn、論文等外部連結，以及 `/ai` 頁面上要給 AI 讀取的網�
 - [ ] 寫死在程式裡的個人資訊（不在 `src/i18n/`）：
   - `src/pages/resume.astro`：LinkedIn 與原始碼連結、版權
   - `src/layouts/Base.astro`：`og:site_name`、`ogImageAlt`
+- [ ] `src/layouts/Base.astro`：Cloudflare Web Analytics 的 `token` 換成自己的。不需要流量統計時，移除這段 `<script>` 與頁尾聲明（`SiteFooter.astro`，以及 `zh-TW.json`、`en.json`、`resume.astro` 的 `analytics`）
 - [ ] 圖片：
   - `src/assets/portrait-cropped.webp`（形象照）
   - `public/og.jpg`（用 `scripts/generate-og.mjs` 重新產生，需以 `FONT_DIR` 提供字型）
