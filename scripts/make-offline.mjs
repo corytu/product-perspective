@@ -40,16 +40,6 @@ async function convert(file) {
     .replace(/<link[^>]*rel="preload"[^>]*as="font"[^>]*>/g, '')
     .replace(/<link[^>]*rel="(?:sitemap|alternate)"[^>]*>/g, '');
 
-  // 離線版不統計流量：拿掉 Cloudflare Web Analytics 與頁尾的聲明
-  // 反覆替換直到內容不再變動，避免多字元樣式被移除後又重新拼出新的匹配。
-  let previous;
-  do {
-    previous = html;
-    html = html
-      .replace(/<script[^>]*\sdata-cf-beacon=[^>]*>\s*<\/script>/g, '')
-      .replace(/<p[^>]*\sdata-analytics-notice[^>]*>[^<]*<\/p>/g, '');
-  } while (html !== previous);
-
   // 外部 CSS 改成內嵌
   for (const [tag, href] of [...html.matchAll(/<link rel="stylesheet" href="(\/[^"]+\.css)"\s*\/?>/g)]) {
     const css = await readFile(path.join(dist, href), 'utf8');
@@ -87,9 +77,12 @@ function check(file, html) {
   const rooted = text.match(/\s(?:href|src|srcset|poster|action)="\/[^"]*"|url\(["']?\/[^)]*\)/g) ?? [];
   for (const ref of new Set(rooted)) problems.push(`${file}：網址沒有轉成相對路徑 ${ref.trim()}`);
 
-  // 瀏覽器在 file:// 下會擋外部的 module script
+  // 瀏覽器在 file:// 下會擋外部的 module script。
+  // Cloudflare Web Analytics（data-cf-beacon）例外：載入失敗不影響頁面，離線版和原網站保持一致
   const scripts = [...(text.match(/<script[^>]*\ssrc=[^>]*>/g) ?? []), ...(text.match(/_astro\/[\w./-]+\.m?js\b/g) ?? [])];
-  for (const ref of new Set(scripts)) problems.push(`${file}：外部 JS 在離線版無法執行 ${ref}`);
+  for (const ref of new Set(scripts)) {
+    if (!ref.includes('data-cf-beacon')) problems.push(`${file}：外部 JS 在離線版無法執行 ${ref}`);
+  }
 
   return problems;
 }

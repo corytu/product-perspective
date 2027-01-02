@@ -62,8 +62,7 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
     </div>
     <div class="site-footer__bottom">
       <p>{copyright}</p>
-      {/* data-analytics-notice：離線版沒有流量統計，scripts/make-offline.mjs 依這個屬性移除聲明 */}
-      <p data-analytics-notice>{t.analytics}</p>
+      <p>{t.analytics}</p>
     </div>
   </div>
 </footer>
